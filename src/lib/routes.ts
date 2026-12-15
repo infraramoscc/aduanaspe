@@ -50,20 +50,20 @@ export const HEADER_NAV_GROUPS = [
         label: 'Servicios',
         href: ROUTES.servicios.index,
         eyebrow: 'Soluciones operativas',
-        description: 'Encuentra el servicio segun la etapa de tu operacion.',
+        description: 'Encuentra el servicio según la etapa de tu operación.',
         columns: [
             {
-                title: 'Gestion aduanera',
+                title: 'Gestión aduanera',
                 links: [
                     {
                         label: 'Agenciamiento de Aduanas',
                         href: ROUTES.servicios.agenciamientoAduanas,
-                        description: 'Despacho aduanero, revision documentaria y seguimiento.',
+                        description: 'Despacho aduanero, revisión documentaria y seguimiento.',
                     },
                     {
-                        label: 'Consultoria Aduanera',
+                        label: 'Consultoría Aduanera',
                         href: ROUTES.servicios.consultoriaAduanera,
-                        description: 'Clasificacion, permisos, TLC y decisiones de riesgo.',
+                        description: 'Clasificación, permisos, TLC y decisiones de riesgo.',
                     },
                     {
                         label: 'Ajuste de Valor Aduanero',
@@ -73,51 +73,51 @@ export const HEADER_NAV_GROUPS = [
                     {
                         label: 'Multas Aduaneras SUNAT',
                         href: ROUTES.servicios.multasAduanerasSunat,
-                        description: 'Notificaciones, requerimientos, fiscalizacion y descargos aduaneros.',
+                        description: 'Notificaciones, requerimientos, fiscalización y descargos aduaneros.',
                     },
                     {
                         label: 'Resguardo Aduanero',
                         href: ROUTES.servicios.resguardoAduanero,
-                        description: 'Acompanamiento para traslados de mayor exposicion.',
+                        description: 'Acompañamiento para traslados de mayor exposición.',
                     },
                 ],
             },
             {
-                title: 'Logistica y carga',
+                title: 'Logística y carga',
                 links: [
                     {
                         label: 'Agencia de Carga Internacional',
                         href: ROUTES.servicios.agenciaCargaInternacional,
-                        description: 'Flete maritimo o aereo desde origen hasta destino.',
+                        description: 'Flete marítimo o aéreo desde origen hasta destino.',
                     },
                     {
                         label: 'Transporte de Carga',
                         href: ROUTES.servicios.transporteDeCarga,
-                        description: 'Retiro y traslado local hasta almacen o punto final.',
+                        description: 'Retiro y traslado local hasta almacén o punto final.',
                     },
                 ],
             },
         ],
         featured: {
-            label: 'Primera importacion',
-            description: 'Si aun no sabes por donde empezar, te orientamos antes de pagar al proveedor.',
+            label: 'Primera importación',
+            description: 'Si aún no sabes por dónde empezar, te orientamos antes de pagar al proveedor.',
             href: '/oferta/primera-importacion',
         },
     },
     {
         label: 'Importar / Exportar',
         href: ROUTES.comercioExterior.index,
-        eyebrow: 'Guias de comercio exterior',
-        description: 'Rutas rapidas para resolver dudas frecuentes antes de mover carga.',
+        eyebrow: 'Guías de comercio exterior',
+        description: 'Rutas rápidas para resolver dudas frecuentes antes de mover carga.',
         columns: [
             {
-                title: 'Importacion',
+                title: 'Importación',
                 links: [
                     IMPORT_FROM_CHINA_GUIDE,
                     {
-                        label: 'Rutas de importacion',
+                        label: 'Rutas de importación',
                         href: ROUTES.comercioExterior.importacion,
-                        description: 'Guia principal para elegir modalidad y siguiente paso.',
+                        description: 'Guía principal para elegir modalidad y siguiente paso.',
                     },
                     {
                         label: 'Asesoría para importar desde China',
@@ -127,12 +127,12 @@ export const HEADER_NAV_GROUPS = [
                     {
                         label: 'Importa Puerta a Puerta',
                         href: ROUTES.comercioExterior.importaPuertaAPuerta,
-                        description: 'Servicio integral desde origen hasta tu almacen.',
+                        description: 'Servicio integral desde origen hasta tu almacén.',
                     },
                     {
-                        label: 'Juguetes y utiles de escritorio',
+                        label: 'Juguetes y útiles de escritorio',
                         href: ROUTES.comercioExterior.importarJuguetesUtilesEscritorio,
-                        description: 'Rotulado, permisos, ensayos y revision sanitaria.',
+                        description: 'Rotulado, permisos, ensayos y revisión sanitaria.',
                     },
                 ],
             },
@@ -142,17 +142,17 @@ export const HEADER_NAV_GROUPS = [
                     {
                         label: 'Courier vs Carga',
                         href: ROUTES.comercioExterior.courierVsCarga,
-                        description: 'Cuando conviene courier y cuando carga formal.',
+                        description: 'Cuándo conviene usar courier y cuándo elegir carga formal.',
                     },
                     {
-                        label: 'Exportacion',
+                        label: 'Exportación',
                         href: ROUTES.comercioExterior.exportacion,
                         description: 'Conceptos base para preparar una salida al exterior.',
                     },
                     {
-                        label: 'Regimenes Aduaneros',
+                        label: 'Regímenes Aduaneros',
                         href: ROUTES.comercioExterior.regimenesAduaneros,
-                        description: 'Opciones aduaneras segun finalidad y operacion.',
+                        description: 'Opciones aduaneras según finalidad y operación.',
                     },
                     {
                         label: 'Documentos Aduaneros',
@@ -172,7 +172,7 @@ export const HEADER_NAV_GROUPS = [
         label: 'Recursos',
         href: ROUTES.blog,
         eyebrow: 'Aprende y calcula',
-        description: 'Contenido y herramientas para decidir con mas contexto.',
+        description: 'Contenido y herramientas para decidir con más contexto.',
         columns: [
             {
                 title: 'Biblioteca',
@@ -185,7 +185,7 @@ export const HEADER_NAV_GROUPS = [
                     {
                         label: 'Blog AduanasPE',
                         href: ROUTES.blog,
-                        description: 'Guias practicas para importadores y exportadores.',
+                        description: 'Guías prácticas para importadores y exportadores.',
                     },
                     {
                         label: 'Herramientas',
@@ -200,7 +200,7 @@ export const HEADER_NAV_GROUPS = [
                     {
                         label: 'Calculadora de tributos',
                         href: '/herramientas/calculadora-tributos-importacion',
-                        description: 'Proyecta impuestos y base imponible referencial.',
+                        description: 'En preparación. Consulta el alcance previsto.',
                     },
                     {
                         label: 'Simulador de costos',
@@ -210,7 +210,7 @@ export const HEADER_NAV_GROUPS = [
                     {
                         label: 'Buscador de partidas',
                         href: '/herramientas/buscador-partidas-arancelarias',
-                        description: 'Aproxima la clasificacion arancelaria inicial.',
+                        description: 'En preparación. Consulta el alcance previsto.',
                     },
                 ],
             },

@@ -1,6 +1,6 @@
+import { InlineAnalyticsPrompt } from '@/components/tracking/AnalyticsPreferences';
 import type { Metadata } from 'next';
 import { Container } from '@/components/layout';
-import { Hero, TrustBar } from '@/components/sections';
 import { PrecotizacionForm } from '@/components/forms';
 import { WhatsAppLink, TrackedLink, GA4_EVENTS } from '@/components/tracking';
 
@@ -16,82 +16,42 @@ export const metadata: Metadata = {
     },
 };
 
-export default function EvaluarPage() {
+export default async function EvaluarPage({ searchParams }: {
+    searchParams: Promise<{ etapa?: string; consulta?: string }>;
+}) {
+    const { etapa, consulta } = await searchParams;
+    const stage = etapa === 'proveedor_listo' ? etapa : undefined;
     return (
-        <>
-            <Hero
-                badge="Evaluación inicial"
-                title="Envíanos los datos de tu operación"
-                highlightedWord="operación"
-                subtitle="Primero confirmamos si el caso es viable, qué servicio corresponde y qué información falta. Si contamos con lo necesario, preparamos el alcance para cotizar."
-                size="md"
-                showStats={false}
-                showFloatingCards={false}
-                centered={true}
-                footer={
-                    <TrustBar
-                        variant="clean"
-                        points={[
-                            { title: 'Evaluación sin costo', description: 'Sin compromiso' },
-                            { title: 'Primera respuesta rápida', description: 'Dentro de 1 hora hábil' },
-                            { title: 'Toda etapa', description: 'Planificando o carga lista' },
-                            { title: 'Privacidad segura', description: 'Tus datos están protegidos' },
-                        ]}
-                    />
-                }
-            />
-
-            <section className="bg-[var(--home-canvas)] py-16 md:py-24">
-                <Container size="md">
-                    <div className="rounded-[2rem] border border-[var(--home-border-soft)] bg-white p-6 shadow-sm sm:p-10">
-                        <PrecotizacionForm variant="home" title="Datos para evaluar y cotizar" serviceName="evaluar-page" />
-                        
-                        <div className="mt-10 border-t border-[var(--home-border)] pt-8">
-                            <ul className="space-y-4 text-sm font-semibold leading-6 text-[var(--home-ink)]">
-                                {[
-                                    'No necesitas conocer todos los términos técnicos.',
-                                    'La evaluación inicial no te compromete a contratar.',
-                                    'No envíes contraseñas, datos bancarios ni información sensible.',
-                                ].map((item) => (
-                                    <li key={item} className="flex gap-3">
-                                        <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[var(--action-whatsapp)]" />
-                                        {item}
-                                    </li>
-                                ))}
-                            </ul>
-                            <p className="mt-6 text-sm leading-6 text-[var(--home-muted)]">
-                                La primera respuesta se realiza dentro de 1 hora durante el horario de atención. La cotización final puede requerir información o confirmaciones adicionales según el tipo de servicio.
-                            </p>
-                        </div>
+        <section className="bg-[var(--home-canvas)]">
+            <Container size="lg" className="py-7 sm:py-12">
+                <div className="grid items-start gap-6 lg:grid-cols-[.85fr_1.15fr] lg:gap-14">
+                    <div className="lg:pt-8">
+                        <p className="text-sm font-bold text-indigo-800">Evaluación inicial sin costo</p>
+                        <h1 className="mt-2 text-3xl leading-tight font-extrabold tracking-tight text-slate-950 sm:text-5xl">Evaluemos tu operación</h1>
+                        <p className="mt-3 max-w-lg leading-6 text-slate-700">Te indicamos qué servicio necesitas y qué falta para cotizar. Recibirás una respuesta por correo en un máximo de 24 horas hábiles.</p>
                     </div>
-                </Container>
-            </section>
-
-            <section className="bg-white py-16 md:py-24 border-t border-[var(--home-border-soft)]">
-                <Container size="lg" className="relative">
-                    <div className="mx-auto max-w-4xl text-center">
-                        <h2 className="text-balance text-3xl font-extrabold leading-[1.03] tracking-[-0.03em] text-[var(--home-ink)] md:text-5xl">
-                            ¿Tu caso es muy urgente?
-                        </h2>
-                        <p className="mx-auto mt-6 max-w-[62ch] text-lg leading-8 text-[var(--home-muted)]">
-                            Si tienes carga retenida, multas de SUNAT o necesitas una respuesta inmediata, escríbenos directamente por WhatsApp.
-                        </p>
-                        <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
-                            <WhatsAppLink route="evaluar-urgente" messageKey="asesoria_gratis" variant="button" className="text-base h-14 px-8">
-                                Hablar por WhatsApp
-                            </WhatsAppLink>
-                            <TrackedLink
-                                href="/contacto"
-                                eventName={GA4_EVENTS.NAV_CLICK}
-                                eventParams={{ location: 'evaluar_footer', label: 'Contacto general' }}
-                                className="inline-flex h-14 items-center justify-center rounded-full border border-slate-300 bg-white px-8 text-base font-bold text-slate-700 transition-colors hover:border-[#3C3794] hover:bg-[#F5F3FF] hover:text-[#3C3794]"
-                            >
-                                Contacto general
+                    <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+                        <PrecotizacionForm
+                            key={`${stage}-${consulta}`}
+                            variant="home"
+                            serviceName="evaluar-page"
+                            operationStage={stage}
+                            consultation={consulta}
+                        />
+                    </div>
+                    <div className="border-t border-slate-300 pt-6">
+                        <h2 className="text-xl font-bold text-slate-950">¿Necesitas atención urgente?</h2>
+                        <p className="mt-2 text-slate-700">Por WhatsApp respondemos en menos de una hora durante el horario de atención.</p>
+                        <div className="mt-4 flex flex-wrap items-center gap-4">
+                            <WhatsAppLink route="evaluar-urgente" messageKey="asesoria_gratis">Hablar por WhatsApp</WhatsAppLink>
+                            <TrackedLink href="/contacto" eventName={GA4_EVENTS.NAV_CLICK} eventParams={{ location: 'evaluar_footer', label: 'Contacto general' }} className="inline-flex min-h-11 items-center font-semibold text-indigo-800 underline underline-offset-4">
+                                Contacto y horarios
                             </TrackedLink>
                         </div>
                     </div>
-                </Container>
-            </section>
-        </>
+                </div>
+            </Container>
+            <InlineAnalyticsPrompt />
+        </section>
     );
 }

@@ -11,7 +11,7 @@ interface HeroProps {
     subtitle?: string;
     children?: ReactNode;
     centered?: boolean;
-    size?: 'sm' | 'md' | 'lg';
+    size?: 'sm' | 'md' | 'lg' | 'compact';
     showStats?: boolean;
     showFloatingCards?: boolean;
     badge?: string;
@@ -132,6 +132,7 @@ function Hero({
             className={cn(
                 'site-hero relative overflow-hidden border-b border-slate-200/80 bg-[radial-gradient(circle_at_top_right,rgba(79,70,229,0.1),transparent_28%),radial-gradient(circle_at_left,rgba(56,189,248,0.1),transparent_22%)]',
                 {
+                    'site-hero-compact py-8 md:py-12': size === 'compact',
                     'py-16': size === 'sm',
                     'py-20 md:py-24': size === 'md',
                     'min-h-[88vh] py-24 md:py-32': size === 'lg',

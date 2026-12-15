@@ -40,8 +40,8 @@ test('services hub offers a clear choice and tracks each service selection', () 
     const page = read('src/app/(site)/servicios/page.tsx');
     const cards = read('src/components/sections/HubCards.tsx');
 
-    assert.match(page, /Encuentra el servicio que necesita tu operación/);
-    assert.match(page, /trackingLocation="services_hub"/);
+    assert.match(page, /Servicios de aduanas y logística/);
+    assert.match(page, /location: 'services_hub'/);
     assert.match(page, /route="services-hero"/);
     assert.doesNotMatch(page, /<Link[^>]*>\s*<Button/s);
     assert.match(cards, /trackingLocation\?: string/);
@@ -58,11 +58,11 @@ test('home turns coordination and final contact into a confident three-step path
         assert.match(page, new RegExp(step));
     }
     assert.match(page, /home-final-proof/);
-    assert.match(page, /Primera respuesta en 1 hora hábil/);
+    assert.match(page, /WhatsApp en menos de 1 hora en horario de atención/);
     assert.match(page, /Evaluación inicial sin costo/);
     assert.match(page, /Alcance antes de cotizar/);
     assert.match(page, /Hablar con un especialista/);
-    assert.match(page, /Volver a la evaluación/);
+    assert.match(page, /Evaluar mi operación/);
     assert.match(styles, /\.home-team-steps/);
     assert.match(styles, /\.home-final-proof/);
 });
@@ -74,8 +74,10 @@ test('homepage and WhatsApp expose stable, non-PII funnel events', () => {
 
     assert.match(ga4, /SERVICE_SELECTED: 'service_selected'/);
     assert.match(ga4, /WHATSAPP_CLICKED: 'whatsapp_clicked'/);
-    assert.match(page, /eventName=\{GA4_EVENTS\.SERVICE_SELECTED\}/);
-    assert.match(page, /service_slug: service\.slug/);
+    const hub = read('src/app/(site)/servicios/page.tsx');
+    assert.match(page, /service_group: group\.tone/);
+    assert.match(hub, /eventName=\{GA4_EVENTS\.SERVICE_SELECTED\}/);
+    assert.match(hub, /service_slug: slug/);
     assert.doesNotMatch(whatsapp, /void route/);
     assert.match(whatsapp, /GA4_EVENTS\.WHATSAPP_CLICKED/);
     assert.match(whatsapp, /location: route \|\| 'unspecified'/);

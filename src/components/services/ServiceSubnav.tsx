@@ -19,8 +19,9 @@ function ServiceSubnav() {
 
     return (
         <nav aria-label="Navegación de servicios" className="service-subnav border-b border-[var(--home-border-soft)] bg-white/95">
-            <div className="mx-auto max-w-7xl overflow-x-auto px-4 [scrollbar-width:none] sm:px-6 lg:px-8 [&::-webkit-scrollbar]:hidden">
-                <ul className="flex min-w-max items-center gap-1 py-3">
+            <div className="mx-auto max-w-7xl overflow-x-auto px-4 [scrollbar-width:thin] sm:px-6 lg:px-8">
+                <p className="pt-2 text-xs font-medium text-slate-600 lg:hidden">Desliza para ver más servicios →</p>
+                <ul className="flex min-w-max items-center gap-1 py-1.5 lg:py-3">
                     {serviceLinks.map((item) => {
                         const isActive = pathname === item.href;
                         return (

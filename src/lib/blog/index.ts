@@ -6,7 +6,7 @@
 import { unstable_cache } from 'next/cache';
 import { getAllMdxPosts, getMdxPostBySlug, getMdxSlugs } from './mdx';
 import { getSanityPosts, getSanityPostBySlug, getSanitySlugs } from './sanity';
-import type { BlogPostCard, BlogCategory, BlogTopic } from './types';
+import { getBlogCategory, type BlogPostCard, type BlogCategory, type BlogTopic } from './types';
 
 const POSTS_PER_PAGE = 9;
 
@@ -29,7 +29,7 @@ async function _fetchAllPosts(): Promise<BlogPostCard[]> {
     for (const post of all) {
         if (!slugSet.has(post.slug)) {
             slugSet.add(post.slug);
-            unique.push(post);
+            unique.push({ ...post, category: getBlogCategory(post.category) ?? post.category });
         }
     }
 
@@ -40,7 +40,7 @@ async function _fetchAllPosts(): Promise<BlogPostCard[]> {
 
 export const getAllPosts = unstable_cache(
     _fetchAllPosts,
-    ['blog-posts-all'],
+    ['blog-posts-all-v2'],
     { revalidate: 3600, tags: ['blog'] }
 );
 
@@ -50,6 +50,8 @@ export const getAllPosts = unstable_cache(
 
 export interface PaginatedPosts {
     posts: BlogPostCard[];
+    catalog: BlogPostCard[];
+    pageSize: number;
     total: number;
     page: number;
     totalPages: number;
@@ -74,12 +76,14 @@ export async function getPaginatedPosts(
 
     const total = posts.length;
     const totalPages = Math.ceil(total / POSTS_PER_PAGE);
-    const safePage = Math.max(1, Math.min(page, totalPages || 1));
+    const safePage = Math.max(1, Math.min(Math.floor(page), totalPages || 1));
     const start = (safePage - 1) * POSTS_PER_PAGE;
     const end = start + POSTS_PER_PAGE;
 
     return {
         posts: posts.slice(start, end),
+        catalog: posts,
+        pageSize: POSTS_PER_PAGE,
         total,
         page: safePage,
         totalPages,

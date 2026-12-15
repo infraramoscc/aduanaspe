@@ -1,13 +1,14 @@
 'use client';
 
-import { type FormEvent, type ReactNode, useState } from 'react';
+import { type FormEvent, type ReactNode, useRef, useState } from 'react';
 import { Button, Card, CardContent } from '@/components/ui';
 import { cn } from '@/lib/utils';
 
 type FormStatus = 'idle' | 'loading' | 'success' | 'error';
 
 interface FormBaseProps {
-    children: ReactNode;
+    children?: ReactNode;
+    steps?: { label: string; content: ReactNode }[];
     onSubmit: (data: FormData) => Promise<void>;
     successMessage?: string;
     errorMessage?: string;
@@ -17,6 +18,7 @@ interface FormBaseProps {
 
 function FormBase({
     children,
+    steps,
     onSubmit,
     successMessage = '¡Mensaje enviado correctamente! Nos pondremos en contacto contigo pronto.',
     errorMessage = 'Hubo un error al enviar el formulario. Por favor, intenta nuevamente.',
@@ -25,8 +27,32 @@ function FormBase({
 }: FormBaseProps) {
     const [status, setStatus] = useState<FormStatus>('idle');
 
+    const [step, setStep] = useState(0);
+    const heading = useRef<HTMLHeadingElement>(null);
+    const lastStep = !steps || step === steps.length - 1;
+
+    function goToStep(index: number) {
+        setStatus('idle');
+        setStep(index);
+        requestAnimationFrame(() => {
+            heading.current?.focus({ preventScroll: true });
+            heading.current?.scrollIntoView({ block: 'nearest' });
+        });
+    }
+
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        if (steps) {
+            const invalid = e.currentTarget.querySelector<HTMLInputElement>('[data-step]:not([hidden]) :is(input, select, textarea):invalid');
+            if (invalid) {
+                invalid.reportValidity();
+                return;
+            }
+            if (!lastStep) {
+                goToStep(step + 1);
+                return;
+            }
+        }
         setStatus('loading');
 
         try {
@@ -58,7 +84,7 @@ function FormBase({
                         </svg>
                     </div>
                     <h3 className="mb-2 text-xl font-semibold text-slate-900">¡Enviado!</h3>
-                    <p className="text-slate-600">{successMessage}</p>
+                    <p role="status" className="text-slate-600">{successMessage}</p>
                 </CardContent>
             </Card>
         );
@@ -66,8 +92,26 @@ function FormBase({
 
     return (
         <Card className={cn('max-w-xl mx-auto', className)}>
-            <CardContent className="p-6 md:p-8">
-                <form onSubmit={handleSubmit} className="space-y-5" data-clarity-mask="True">
+            <CardContent className={steps ? 'p-5 md:p-8' : 'p-6 md:p-8'}>
+                <form onSubmit={handleSubmit} noValidate={!!steps} className="space-y-5" data-clarity-mask="True">
+                    {steps && (
+                        <>
+                            <h2 ref={heading} tabIndex={-1} aria-live="polite" className="scroll-mt-36 text-xl font-bold text-slate-950 outline-none">
+                                <span className="mb-1 block text-sm font-semibold text-indigo-800">Paso {step + 1} de {steps.length}</span>
+                                {steps[step].label}
+                            </h2>
+                            <div aria-hidden="true" className="flex gap-2">
+                                {steps.map((item, index) => (
+                                    <span key={item.label} className={cn('h-1.5 flex-1 rounded-full', index <= step ? 'bg-indigo-800' : 'bg-slate-200')} />
+                                ))}
+                            </div>
+                            {steps.map((item, index) => (
+                                <div key={item.label} data-step={index} hidden={index !== step} className="space-y-4">
+                                    {item.content}
+                                </div>
+                            ))}
+                        </>
+                    )}
                     {children}
 
                     {status === 'error' && (
@@ -76,6 +120,11 @@ function FormBase({
                         </div>
                     )}
 
+                    {steps && step > 0 && (
+                        <button type="button" disabled={status === 'loading'} onClick={() => goToStep(step - 1)} className="min-h-11 font-semibold text-indigo-800 underline underline-offset-4">
+                            Volver al paso anterior
+                        </button>
+                    )}
                     <Button
                         type="submit"
                         disabled={status === 'loading'}
@@ -103,7 +152,7 @@ function FormBase({
                                 Enviando...
                             </span>
                         ) : (
-                            submitLabel
+                            lastStep ? submitLabel : 'Continuar'
                         )}
                     </Button>
                 </form>

@@ -5,18 +5,13 @@
 
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BLOG_CATEGORIES, type BlogCategory } from '@/lib/blog/types';
+import { getBlogCategory } from '@/lib/blog/types';
 import { getPaginatedPosts, getCategoriesWithCount } from '@/lib/blog';
 import { generateBlogIndexMetadata, generateBlogIndexJsonLd } from '@/lib/blog/seo';
 import { Container } from '@/components/layout/Container';
 import { BlogFilterBar, BlogSearch } from '@/components/blog';
 import { GA4_EVENTS, TrackedLink } from '@/components/tracking';
 import { IMPORT_FROM_CHINA_GUIDE } from '@/lib/routes';
-
-function getCategoryFromParams(value?: string): BlogCategory | undefined {
-    if (!value) return undefined;
-    return BLOG_CATEGORIES.find((category) => category === value);
-}
 
 function buildBlogHref(page?: number, category?: string) {
     const params = new URLSearchParams();
@@ -33,7 +28,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
     const params = await searchParams;
     const page = Number(params.page) || 1;
-    const category = getCategoryFromParams(params.category);
+    const category = getBlogCategory(params.category);
     return generateBlogIndexMetadata(page, category);
 }
 
@@ -44,15 +39,14 @@ export default async function BlogPage({
 }) {
     const params = await searchParams;
     const page = Number(params.page) || 1;
-    const activeCategory = getCategoryFromParams(params.category);
+    const activeCategory = getBlogCategory(params.category);
 
-    const [{ posts, total, totalPages, hasNext, hasPrev, page: safePage }, categories] = await Promise.all([
+    const [{ catalog, pageSize, totalPages, hasNext, hasPrev, page: safePage }, categories] = await Promise.all([
         getPaginatedPosts(page, activeCategory),
         getCategoriesWithCount(),
     ]);
 
     const jsonLd = generateBlogIndexJsonLd(safePage, activeCategory);
-    const visibleCount = posts.length;
     const showImportGuide = safePage === 1 && (!activeCategory || activeCategory === 'Importación');
 
     return (
@@ -63,7 +57,41 @@ export default async function BlogPage({
             />
 
             <BlogSearch
-                posts={posts}
+                key={`${activeCategory}-${safePage}`}
+                posts={catalog}
+                page={safePage}
+                pageSize={pageSize}
+                pagination={
+                    totalPages > 1 && (
+                        <section className="pb-16">
+                            <Container>
+                                <nav className="flex flex-col items-center justify-center gap-4 md:flex-row" aria-label="Paginación">
+                                    {hasPrev && (
+                                        <Link
+                                            href={buildBlogHref(safePage - 1, activeCategory)}
+                                            className="rounded-full border border-slate-200 bg-white px-6 py-3 font-semibold text-slate-700 transition-[border-color,background-color,color] hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-4"
+                                        >
+                                            Anterior
+                                        </Link>
+                                    )}
+
+                                    <span className="text-sm text-slate-500">
+                                        Página {safePage} de {totalPages}
+                                    </span>
+
+                                    {hasNext && (
+                                        <Link
+                                            href={buildBlogHref(safePage + 1, activeCategory)}
+                                            className="rounded-full bg-[#3C3794] px-6 py-3 font-semibold text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#2F2B77] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-4"
+                                        >
+                                            Siguiente
+                                        </Link>
+                                    )}
+                                </nav>
+                            </Container>
+                        </section>
+                    )
+                }
                 activeCategory={activeCategory}
                 heroContent={
                     <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
@@ -99,56 +127,6 @@ export default async function BlogPage({
                     />
                 )}
             </BlogSearch>
-            {posts.length === 0 && (
-                <section className="pb-16">
-                    <Container>
-                        <div className="rounded-[1.5rem] border border-[var(--home-border-soft)] bg-white p-12 text-center shadow-md">
-                            <h2 className="text-2xl font-bold text-slate-900">
-                                No encontramos articulos para esta categoria
-                            </h2>
-                            <p className="mt-3 text-slate-600">
-                                Prueba con otra categoria o vuelve al listado general del blog.
-                            </p>
-                            <Link
-                                href="/blog"
-                                className="mt-6 inline-flex items-center justify-center rounded-full bg-[#3C3794] px-6 py-3 font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-[#2F2B77] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-4"
-                            >
-                                Ver todos los articulos
-                            </Link>
-                        </div>
-                    </Container>
-                </section>
-            )}
-
-            {totalPages > 1 && (
-                <section className="pb-16">
-                    <Container>
-                        <nav className="flex flex-col items-center justify-center gap-4 md:flex-row" aria-label="Paginacion">
-                            {hasPrev && (
-                                <Link
-                                    href={buildBlogHref(safePage - 1, activeCategory)}
-                                    className="rounded-full border border-slate-200 bg-white px-6 py-3 font-semibold text-slate-700 transition-[border-color,background-color,color] hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-4"
-                                >
-                                    Anterior
-                                </Link>
-                            )}
-
-                            <span className="text-sm text-slate-500">
-                                Pagina {safePage} de {totalPages}
-                            </span>
-
-                            {hasNext && (
-                                <Link
-                                    href={buildBlogHref(safePage + 1, activeCategory)}
-                                    className="rounded-full bg-[#3C3794] px-6 py-3 font-semibold text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#2F2B77] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-4"
-                                >
-                                    Siguiente
-                                </Link>
-                            )}
-                        </nav>
-                    </Container>
-                </section>
-            )}
         </>
     );
 }

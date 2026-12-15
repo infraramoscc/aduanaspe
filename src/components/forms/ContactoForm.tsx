@@ -50,7 +50,7 @@ function ContactoForm({ title = 'Envíanos un mensaje' }: ContactoFormProps) {
     return (
         <div>
             {title ? <h2 className="mb-6 text-center text-2xl font-bold text-gray-900">{title}</h2> : null}
-            <FormBase onSubmit={handleSubmit} successMessage="Recibimos tu consulta. Te responderemos al correo que indicaste; revisa también la carpeta de spam." errorMessage={submitError}>
+            <FormBase onSubmit={handleSubmit} successMessage="Recibimos tu consulta. Te responderemos por correo en un máximo de 24 horas hábiles. Revisa también la carpeta de spam." errorMessage={submitError}>
                 <p className="text-sm leading-6 text-slate-600">Completa los 4 campos. Te responderemos por correo; si prefieres conversar por WhatsApp, usa el enlace de esta página.</p>
                 <div hidden aria-hidden="true">
                     <label htmlFor="contact-website">Deja este campo vacío</label>

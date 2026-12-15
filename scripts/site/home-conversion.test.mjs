@@ -7,8 +7,11 @@ const read = path => readFileSync(path, 'utf8');
 test('home leads with evaluation, proof, and buyer situations', () => {
     const page = read('src/app/(site)/page.tsx');
 
-    assert.match(page, /Flete, aduanas y entrega local coordinados para tu operación en Perú/);
-    assert.match(page, /href="#evaluar"/);
+    const hero = read('src/components/sections/HeroHome.tsx');
+    assert.match(hero, /Agencia de aduanas y carga internacional/);
+    assert.match(hero, /ROUTES.evaluar/);
+    assert.match(page, /etapa=proveedor_listo/);
+    assert.match(hero, /Consultar por WhatsApp[\s\S]*Evaluar mi operación[\s\S]*<details/);
     assert.match(page, /Evaluar mi operación/);
     assert.match(page, /id="confianza"/);
     assert.match(page, /Transparencia operativa/);
@@ -24,11 +27,11 @@ test('home leads with evaluation, proof, and buyer situations', () => {
     }
 
     assert.ok(page.indexOf('id="confianza"') < page.indexOf('id="servicios"'));
-    assert.ok(page.indexOf('id="evaluar"') < page.indexOf('href={ROUTES.blog}'));
+    assert.match(page, /home_evaluacion_banner[\s\S]*href=\{ROUTES.blog\}/);
 });
 
 test('home qualification form captures commercial context without changing service forms', () => {
-    const page = read('src/app/(site)/page.tsx');
+    const page = read('src/app/(site)/evaluar/page.tsx');
     const form = read('src/components/forms/PrecotizacionForm.tsx');
     const schemas = read('src/lib/schemas.ts');
     const base = read('src/components/forms/FormBase.tsx');
@@ -43,6 +46,10 @@ test('home qualification form captures commercial context without changing servi
     assert.match(form, /name="fecha_estimada"/);
     assert.match(schemas, /necesidad: z\.enum/);
     assert.match(schemas, /etapa: z\.enum/);
+    assert.match(base, /invalid\.reportValidity\(\)/);
+    assert.match(base, /goToStep\(step - 1\)/);
+    assert.match(form, /Tu necesidad[\s\S]*Datos de la operación[\s\S]*Datos de contacto/);
+    assert.match(form, /24 horas hábiles/);
     assert.match(base, /submitLabel\?: string/);
     assert.match(form, /submitLabel=\{variant === 'home' \? 'Enviar datos para evaluación'/);
 });
@@ -54,7 +61,9 @@ test('mobile header keeps the commercial action without consuming the first view
 
     assert.match(header, /hidden border-b[^\n]+sm:block/);
     assert.match(header, /Evaluar operación/);
-    assert.match(header, /href="\/#evaluar"/);
+    assert.equal(header.match(/href=\{ROUTES\.evaluar\}/g)?.length, 2);
+    assert.match(header, /Ver todos los servicios/);
+    assert.doesNotMatch(header, /href="\/#evaluar"/);
     assert.match(layout, /pt-16 sm:pt-\[108px\]/);
     assert.match(ga4, /CLICK_CTA_TO_PRECOTIZACION/);
 });

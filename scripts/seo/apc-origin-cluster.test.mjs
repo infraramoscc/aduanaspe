@@ -163,17 +163,17 @@ test('the blog page hides its footer CTA for custom lead actions or an inline Se
     );
     assert.match(
         page,
-        /\{!post\.hideDefaultLeadCtas && !hasInlineServiceCta && \(\s*<div[^>]*>\s*<ServiceCTA topic=\{post\.topic\} position="footer" \/>\s*<\/div>\s*\)\}/,
+        /\{showDefaultOffers && \(\s*<div[^>]*>\s*<ServiceCTA topic=\{post\.topic\} position="footer" \/>\s*<\/div>\s*\)\}/,
     );
 });
 
-test('the blog page suppresses its inline lead form when the article has a ServiceCTA', async () => {
+test('articles with a ServiceCTA do not repeat the default contact or service offers', async () => {
     const page = await readFile('src/app/(site)/blog/[slug]/page.tsx', 'utf8');
 
-    assert.match(
-        page,
-        /const showInlineLeadForm = !hasInlineServiceCta && Boolean\(topicMapping\?\.showInlineForm \|\| topicMapping\?\.temperature === 'caliente'\);/,
-    );
+    assert.doesNotMatch(page, /<InlineLeadForm\b/);
+    assert.match(page, /const showDefaultOffers = !post\.hideDefaultLeadCtas && !hasInlineServiceCta;/);
+    assert.match(page, /\{showDefaultOffers && \(\s*<div[^>]*>[\s\S]*?href="\/evaluar"/);
+    assert.equal((page.match(/\{showDefaultOffers && \(/g) ?? []).length, 2);
 });
 
 test('the certificate tutorial contains all required fields and guidance', async () => {

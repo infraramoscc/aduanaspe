@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import { Container } from '@/components/layout';
 import { ToolsExplorer } from '@/components/tools';
 import { GA4_EVENTS, TrackedLink, WhatsAppLink } from '@/components/tracking';
+import { IMPORT_COST_SIMULATOR_PATH } from '@/content/tools';
 import { ROUTES } from '@/lib/routes';
 
 export const metadata: Metadata = {
     title: 'Herramientas de Comercio Exterior | AduanasPE',
-    description: 'Centro de herramientas de AduanasPE para calculos, cotizadores, tarifarios y validaciones operativas orientadas al mercado peruano.',
+    description: 'Centro de herramientas de AduanasPE para cálculos, cotizadores, tarifarios y validaciones operativas orientadas al mercado peruano.',
     alternates: {
         canonical: 'https://aduanaspe.com/herramientas/',
     },
@@ -22,9 +23,9 @@ export const metadata: Metadata = {
 };
 
 const quickLinks = [
-    { label: 'Importacion', href: ROUTES.comercioExterior.importacion, color: 'text-[#3c3794] bg-[#ecebff] ring-[rgba(60,55,148,0.14)]' },
-    { label: 'Cotizadores', href: ROUTES.servicios.agenciaCargaInternacional, color: 'text-[#0b5f82] bg-[rgba(224,249,255,0.96)] ring-[rgba(0,212,255,0.18)]' },
-    { label: 'Normativa', href: ROUTES.comercioExterior.documentosAduaneros, color: 'text-[#cf5858] bg-[rgba(255,228,228,0.96)] ring-[rgba(255,107,107,0.18)]' },
+    { label: 'Importación', href: ROUTES.comercioExterior.importacion, color: 'text-[#3c3794] bg-[#ecebff] ring-[rgba(60,55,148,0.14)]' },
+    { label: 'Simulador', href: IMPORT_COST_SIMULATOR_PATH, color: 'text-[#0b5f82] bg-[rgba(224,249,255,0.96)] ring-[rgba(0,212,255,0.18)]' },
+    { label: 'Documentos', href: ROUTES.comercioExterior.documentosAduaneros, color: 'text-[#cf5858] bg-[rgba(255,228,228,0.96)] ring-[rgba(255,107,107,0.18)]' },
 ];
 
 export default function HerramientasPage() {
@@ -37,24 +38,24 @@ export default function HerramientasPage() {
                             <div className="pt-4">
                                 <span className="section-badge bg-white/84">Centro de herramientas</span>
                                 <h1 className="mt-5 max-w-3xl text-4xl font-extrabold tracking-tight text-slate-950 md:text-6xl">
-                                    Herramientas para calcular, cotizar y validar{' '}
-                                    <span className="block text-[#3c3794]">con más claridad.</span>
+                                    Herramientas de{' '}
+                                    <span className="block text-[#3c3794]">comercio exterior</span>
                                 </h1>
                                 <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-                                    Un espacio vivo y funcional para encontrar rapido utilidades de comercio exterior y entrar directo a la que necesitas usar.
+                                    Calcula los costos de importar desde China a Perú y consulta las guías para preparar tu compra.
                                 </p>
 
                                 <div className="mt-8 flex flex-wrap gap-3">
                                     <a
-                                        href="#catalogo-herramientas"
+                                        href={IMPORT_COST_SIMULATOR_PATH}
                                         className="inline-flex items-center justify-center rounded-full bg-[#3c3794] px-6 py-3 text-sm font-semibold text-white shadow-[0_16px_30px_rgba(60,55,148,0.24)] transition-transform hover:-translate-y-0.5 hover:bg-[#2f2b77]"
                                     >
-                                        Ver herramientas
+                                        Simular costos de importación
                                     </a>
                                     <WhatsAppLink
                                         messageKey="asesoria_gratis"
                                         variant="button"
-                                        className="bg-[#10aa6b] px-6 py-3 text-sm font-semibold text-white shadow-[0_16px_30px_rgba(0,245,160,0.18)] hover:bg-[#0d8f5a]"
+                                        className="bg-[var(--action-whatsapp)] px-6 py-3 text-sm font-semibold text-white shadow-[0_16px_30px_rgba(0,245,160,0.18)] hover:bg-[var(--action-whatsapp-hover)]"
                                     >
                                         Hablar con un ejecutivo
                                     </WhatsAppLink>
@@ -65,10 +66,10 @@ export default function HerramientasPage() {
                                 <div className="service-card service-card-roomy service-pink">
                                     <div className="pointer-events-none absolute -right-8 top-4 h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(60,55,148,0.34)_0%,transparent_68%)] blur-2xl" />
                                     <div className="pointer-events-none absolute -left-8 bottom-0 h-24 w-24 rounded-full bg-[radial-gradient(circle,rgba(0,212,255,0.22)_0%,transparent_70%)] blur-2xl" />
-                                    <p className="relative z-10 text-sm font-semibold uppercase tracking-[0.18em] text-[#3c3794]">Uso recurrente</p>
-                                    <h2 className="relative z-10 mt-5 text-2xl font-bold tracking-tight text-slate-950">Entra, identifica y usa.</h2>
+                                    <p className="relative z-10 text-sm font-semibold uppercase tracking-[0.18em] text-[#3c3794]">Disponible ahora</p>
+                                    <h2 className="relative z-10 mt-5 text-2xl font-bold tracking-tight text-slate-950">Simulador de costos de importación</h2>
                                     <p className="relative z-10 mt-4 text-base leading-7 text-slate-600">
-                                        Este centro esta pensado para importadores y exportadores que quieren resolver consultas operativas sin perder tiempo.
+                                        Compara el flete marítimo y aéreo y revisa el desglose de gastos e IGV en dólares.
                                     </p>
                                 </div>
 
@@ -100,43 +101,36 @@ export default function HerramientasPage() {
                 <Container size="xl">
                     <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
                         <div>
-                            <span className="section-badge bg-white/84">SEO</span>
+                            <span className="section-badge bg-white/84">Antes de cotizar</span>
                             <h2 className="text-2xl font-bold tracking-tight text-slate-950 md:text-4xl">
-                                Herramientas de comercio exterior en Peru para consultas operativas frecuentes.
+                                ¿Qué información necesitas?
                             </h2>
-                            <div className="mt-5 space-y-4 text-base leading-8 text-slate-600">
-                                <p>
-                                    Esta seccion de AduanasPE concentra calculadoras, cotizadores, tarifarios y validadores pensados para importadores,
-                                    exportadores y operadores que necesitan tomar decisiones con mas claridad.
-                                </p>
-                                <p>
-                                    Con el tiempo, este centro ira creciendo con herramientas orientadas al mercado peruano: estimacion de tributos,
-                                    simulacion de costos de importacion, referencias logisticas, clasificacion arancelaria y revision documentaria.
-                                </p>
-                            </div>
+                            <p className="mt-5 leading-7 text-slate-600">
+                                Ten a mano el origen, el destino, el peso y las medidas de tu carga. Los resultados son referenciales. Para confirmar una tarifa, consulta con el equipo.
+                            </p>
                         </div>
 
                         <div className="service-card service-card-roomy service-coral">
                             <div className="pointer-events-none absolute inset-x-10 bottom-0 h-24 bg-[radial-gradient(circle,rgba(255,107,107,0.24)_0%,transparent_72%)] blur-3xl" />
                             <p className="relative z-10 text-sm font-semibold uppercase tracking-[0.18em] text-[#cf5858]">
-                                No encuentras la herramienta que buscas?
+                                ¿No encuentras la herramienta que buscas?
                             </p>
                             <p className="relative z-10 mt-4 text-base leading-7 text-slate-600">
-                                Si haces una consulta recurrente y todavia no aparece en el centro, cuentanosla para priorizarla.
+                                Cuéntanos qué necesitas calcular o verificar.
                             </p>
                             <div className="relative z-10 mt-6 flex flex-wrap gap-3">
                                 <TrackedLink
                                     href={ROUTES.contacto}
                                     eventName={GA4_EVENTS.CLICK_CTA_TO_CONTACTO}
                                     eventParams={{ location: 'tools_bottom_cta' }}
-                                    className="inline-flex items-center justify-center rounded-full bg-[#FF6B6B] px-5 py-3 text-sm font-semibold text-white shadow-[0_16px_30px_rgba(255,107,107,0.2)] transition-transform hover:-translate-y-0.5 hover:bg-[#e85a5a]"
+                                    className="inline-flex items-center justify-center rounded-full bg-indigo-800 px-5 py-3 text-sm font-semibold text-white shadow-[0_16px_30px_rgba(255,107,107,0.2)] transition-transform hover:-translate-y-0.5 hover:bg-indigo-900"
                                 >
                                     Solicitar una herramienta
                                 </TrackedLink>
                                 <WhatsAppLink
                                     messageKey="asesoria_gratis"
                                     variant="button"
-                                    className="bg-[#10aa6b] px-5 py-3 text-sm font-semibold text-white shadow-[0_16px_30px_rgba(0,245,160,0.18)] hover:bg-[#0d8f5a]"
+                                    className="bg-[var(--action-whatsapp)] px-5 py-3 text-sm font-semibold text-white shadow-[0_16px_30px_rgba(0,245,160,0.18)] hover:bg-[var(--action-whatsapp-hover)]"
                                 >
                                     Consultarlo por WhatsApp
                                 </WhatsAppLink>

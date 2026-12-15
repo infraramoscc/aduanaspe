@@ -1,3 +1,4 @@
+import { SiteIcon } from '@/components/ui/SiteIcon';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CTASection, EditorialMedia, Hero, SplitFeature, TrustBar } from '@/components/sections';
@@ -23,25 +24,25 @@ const teamMembers = [
     {
         title: 'Ejecutivo Comercial',
         summary: 'Tu primer contacto. Te asesora, cotiza y acompaña en cada decisión.',
-        icon: '💼',
+        icon: 'briefcase' as const,
         slug: 'comercial',
     },
     {
         title: 'Ejecutivo de Servicios',
         summary: 'Coordina tus operaciones y te envía el estatus de tu carga constantemente.',
-        icon: '📦',
+        icon: 'box' as const,
         slug: 'servicios',
     },
     {
         title: 'Liquidador',
         summary: 'Experto en clasificación arancelaria y liquidación de impuestos.',
-        icon: '📋',
+        icon: 'document' as const,
         slug: 'liquidador',
     },
     {
         title: 'Facturación',
         summary: 'Tus documentos listos cuando los necesitas, sin demoras.',
-        icon: '🧾',
+        icon: 'receipt' as const,
         slug: 'facturacion',
     },
 ];
@@ -49,22 +50,18 @@ const teamMembers = [
 // Valores
 const values = [
     {
-        icon: '🔍',
         title: 'Transparencia',
         description: 'Sin costos ocultos ni sorpresas',
     },
     {
-        icon: '🤝',
         title: 'Compromiso',
         description: 'Tu operación es nuestra prioridad',
     },
     {
-        icon: '💬',
         title: 'Honestidad',
         description: 'Te decimos las cosas como son',
     },
     {
-        icon: '❤️',
         title: 'Cercanía',
         description: 'Somos tu equipo, no un proveedor más',
     },
@@ -75,10 +72,10 @@ export default function QuienesSomosPage() {
         <>
             <Hero
                 badge="Conoce AduanasPE"
-                title="Un equipo cercano para entender y acompañar tu operación"
-                highlightedWord="equipo cercano"
-                subtitle="Somos dos hermanos con experiencia en agencias de aduanas. Creamos AduanasPE para que importadores y exportadores tengan explicaciones claras, seguimiento y una persona de contacto."
-                size="lg"
+                title="Dos hermanos al frente de AduanasPE"
+                highlightedWord="AduanasPE"
+                subtitle="Trabajamos en agencias de aduanas y creamos AduanasPE para que sepas quién lleva tu carga, en qué etapa está y qué necesitas hacer. Desde el Callao atendemos a importadores y exportadores de todo el Perú."
+                size="compact"
                 showStats={false}
                 showFloatingCards={false}
                 editorialImage={mainPageImages.about.hero}
@@ -102,13 +99,14 @@ export default function QuienesSomosPage() {
 
             {/* Nuestra Historia */}
             <SplitFeature
-                title="Nuestra Historia"
-                description="Nuestra experiencia en agencias de aduanas nos enseñó cuánto importa acompañar al cliente, además de gestionar su carga. Por eso creamos AduanasPE: para explicar el proceso, mantenerte informado y ayudarte a decidir con más contexto."
+                title="Por qué creamos AduanasPE"
+                description="Cuando una carga está en camino, una duda sobre documentos puede afectar el retiro. Por eso, desde tu primera consulta, un ejecutivo reúne la información y te explica las decisiones pendientes."
                 image={<EditorialMedia image={mainPageImages.about.middle} />}
                 imageSide="right"
             >
-                <p className="text-slate-600 italic border-l-4 border-[#3C3794] pl-4">
-                    &ldquo;Lo que nos diferencia no es ser los más grandes, sino los más cercanos. Cada cliente tiene un ejecutivo asignado que conoce su negocio y está disponible cuando lo necesita.&rdquo;
+                <p className="text-slate-700 border-l-4 border-[#3C3794] pl-4">
+                    <strong>Por ejemplo, si ya tienes una proforma</strong>, revisamos contigo qué vas a importar, cómo se enviará y qué información falta antes de pedir una cotización.
+                    <Link href={`${ROUTES.evaluar}?etapa=proveedor_listo`} className="mt-2 flex min-h-11 items-center font-semibold text-indigo-800 underline underline-offset-4">Evaluar mi operación con proveedor</Link>
                 </p>
             </SplitFeature>
 
@@ -167,7 +165,7 @@ export default function QuienesSomosPage() {
                                     key={member.slug}
                                     className={`service-card service-${colorClass} text-center p-6`}
                                 >
-                                    <span aria-hidden="true" className="text-4xl mb-4 block">{member.icon}</span>
+                                    <span className="mx-auto mb-4 grid size-12 place-items-center rounded-xl bg-indigo-50 text-indigo-900"><SiteIcon name={member.icon} /></span>
                                     <h3 className="text-lg font-semibold text-slate-900">{member.title}</h3>
                                     <p className="mt-2 text-sm text-slate-500">{member.summary}</p>
                                 </div>

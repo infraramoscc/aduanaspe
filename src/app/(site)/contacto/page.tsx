@@ -1,3 +1,4 @@
+import { SiteIcon } from '@/components/ui/SiteIcon';
 import type { Metadata } from 'next';
 import { Container } from '@/components/layout';
 import { Hero, TrustBar } from '@/components/sections';
@@ -29,22 +30,22 @@ const schedules = [
     {
         area: 'Atención General',
         hours: 'Lunes a Viernes: 8:00 am - 6:00 pm',
-        icon: '🏢',
+        icon: 'clock' as const,
     },
     {
         area: 'Cotizaciones',
         hours: 'Lunes a Viernes: 8:00 am - 10:00 pm',
-        icon: '💼',
+        icon: 'briefcase' as const,
     },
     {
         area: 'Sábados',
         hours: '8:00 am - 12:00 pm',
-        icon: '📅',
+        icon: 'calendar' as const,
     },
 ];
 
 const faqs = [
-    { question: '¿Cuánto demoran en responder?', answer: 'Por WhatsApp respondemos en menos de 1 hora durante el horario de atención. Por correo, el plazo de respuesta es de hasta 24 horas.' },
+    { question: '¿Cuánto demoran en responder?', answer: 'Por WhatsApp respondemos en menos de 1 hora durante el horario de atención. Por correo, el plazo de respuesta es de hasta 24 horas hábiles.' },
     { question: '¿Atienden los fines de semana?', answer: 'Sábados de 8am a 12pm para cotizaciones. Domingos no laboramos.' },
     { question: '¿Atienden a clientes de provincia?', answer: 'Sí, atendemos clientes de todo el Perú. Trabajamos 100% remoto.' },
     { question: '¿La asesoría tiene costo?', answer: 'No, la asesoría sin costo no tiene compromiso. Si luego tu caso requiere gestión especializada o un análisis más complejo, te presentamos la opción adecuada.' },
@@ -59,7 +60,7 @@ export default function ContactoPage() {
                 title="Cuéntanos qué necesitas resolver"
                 highlightedWord="resolver"
                 subtitle="¿Tienes una duda o una operación en marcha? Escríbenos por WhatsApp: es nuestro canal principal. Si prefieres dejar tu consulta, también puedes usar el formulario."
-                size="md"
+                size="compact"
                 showStats={false}
                 showFloatingCards={false}
                 centered={true}
@@ -67,7 +68,7 @@ export default function ContactoPage() {
                     <TrustBar
                         variant="clean"
                         points={[
-                            { title: 'WhatsApp prioritario', description: 'Respuesta en horario de atención' },
+                            { title: 'WhatsApp prioritario', description: 'En menos de 1 hora en horario de atención' },
                             { title: 'Atención remota', description: 'Clientes de todo el Perú' },
                             { title: 'Asesoría sin costo', description: 'Sin compromiso' },
                             { title: 'Callao, Perú', description: 'Base operativa' },
@@ -96,7 +97,7 @@ export default function ContactoPage() {
                         {/* WhatsApp - Principal */}
                         <div className="service-card service-green p-6 border-2 border-emerald-200 bg-emerald-50/50">
                             <div className="flex flex-col items-start gap-4 sm:flex-row">
-                                <span aria-hidden="true" className="text-4xl">💬</span>
+                                <SiteIcon name="advice" size={32} />
                                 <div className="min-w-0 flex-1">
                                     <h3 className="text-xl font-semibold text-slate-900 mb-2">
                                         WhatsApp: para conversar
@@ -117,7 +118,7 @@ export default function ContactoPage() {
                         {/* Ubicación */}
                         <div className="service-card service-pink p-6">
                             <div className="flex items-start gap-4">
-                                <span aria-hidden="true" className="text-4xl">📍</span>
+                                <SiteIcon name="pin" size={32} />
                                 <div>
                                     <h3 className="text-xl font-semibold text-slate-900 mb-2">
                                         Ubicación
@@ -137,7 +138,7 @@ export default function ContactoPage() {
                             <div className="space-y-3">
                                 {schedules.map((schedule) => (
                                     <div key={schedule.area} className="flex items-center gap-3 text-slate-600">
-                                        <span aria-hidden="true" className="text-xl">{schedule.icon}</span>
+                                        <SiteIcon name={schedule.icon} size={20} />
                                         <div>
                                             <span className="font-medium text-slate-900">{schedule.area}:</span>{' '}
                                             {schedule.hours}
@@ -155,7 +156,7 @@ export default function ContactoPage() {
                                 Escríbenos y recibe una respuesta por correo
                             </h2>
                             <p className="text-slate-600">
-                                Describe tu caso con tus palabras. No necesitas saber qué servicio contratar ni adjuntar documentos para empezar.
+                                Te responderemos en un máximo de 24 horas hábiles. Describe tu caso con tus palabras. No necesitas saber qué servicio contratar ni adjuntar documentos para empezar.
                             </p>
                         </div>
                         <ContactoForm title="" />

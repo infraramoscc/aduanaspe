@@ -28,9 +28,17 @@ export const BLOG_CATEGORIES = [
     'Importación',
     'Exportación',
     'Comercio Exterior',
+    'Clasificación arancelaria',
+    'Emprendimiento Logístico',
 ] as const;
 
 export type BlogCategory = (typeof BLOG_CATEGORIES)[number];
+
+export function getBlogCategory(value: unknown): BlogCategory | undefined {
+    if (typeof value !== 'string') return undefined;
+    const key = value.trim().toLocaleLowerCase('es');
+    return BLOG_CATEGORIES.find(category => category.toLocaleLowerCase('es') === key);
+}
 
 export interface BlogFrontmatter {
     title: string;

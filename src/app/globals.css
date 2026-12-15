@@ -846,7 +846,7 @@ body {
   background: rgba(251, 250, 246, 0.88);
 }
 
-.service-journey section:not(.site-hero) h2 {
+.service-journey section:not(.site-hero) h2:not(#servicios-disponibles h2) {
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1.08;
   letter-spacing: -0.025em;
@@ -912,7 +912,7 @@ body {
     padding-block: 3.5rem;
   }
 
-  .service-journey > .site-hero h1 {
+  .service-journey > .site-hero:not(.site-hero-compact) h1 {
     font-size: clamp(2.5rem, 12vw, 3.5rem);
   }
 
@@ -958,4 +958,29 @@ body {
     color: #ffffff;
     transform: translateX(0.25rem);
   }
+}
+
+/* Keep keyboard focus and anchor targets clear of the consent panel. */
+html:has(.analytics-panel) {
+  scroll-padding-bottom: min(45dvh, 13rem);
+}
+
+@media (max-height: 540px) {
+  .analytics-panel {
+    position: static;
+    width: auto;
+    max-height: none;
+  }
+}
+
+.service-journey > .site-hero-compact {
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+}
+
+.site-hero.site-hero-compact h1 {
+  font-size: clamp(2.15rem, 4.25vw, 3.55rem);
+}
+
+.service-card:has(form):hover {
+  transform: none;
 }

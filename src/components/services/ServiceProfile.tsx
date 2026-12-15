@@ -55,9 +55,20 @@ export function ServiceProfile({ service }: { service: ServiceProfileContent }) 
                         <p className="mb-3 text-sm font-bold text-cyan-200">{service.name}</p>
                         <h1 id="servicio-title" className="text-[clamp(2.15rem,4.25vw,3.55rem)] leading-[1.05] font-extrabold tracking-tight text-balance">{service.heading}</h1>
                         <p className="mt-4 max-w-lg leading-relaxed text-slate-200 sm:text-lg">{service.introduction}</p>
-                        <a href="#proceso" className="mt-6 inline-flex min-h-12 items-center gap-3 rounded-full bg-cyan-200 px-5 py-3 font-bold text-slate-950 hover:bg-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100">
-                            Ver cómo trabajamos <span aria-hidden="true">↓</span>
-                        </a>
+                        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+                            <WhatsAppLink
+                                route={`${service.slug}-hero`}
+                                serviceName={service.slug}
+                                messageKey={service.contact.messageKey}
+                                customMessageBody={service.contact.message}
+                                className="bg-emerald-300 text-slate-950 hover:bg-emerald-200 min-h-12 max-w-full hover:translate-y-0 focus-visible:outline-cyan-100 motion-reduce:transition-none [&>svg]:shrink-0"
+                            >
+                                {service.contact.label}
+                            </WhatsAppLink>
+                            <a href="#proceso" className="inline-flex min-h-11 items-center gap-2 font-semibold text-cyan-100 underline underline-offset-4">
+                                Ver cómo trabajamos <span aria-hidden="true">↓</span>
+                            </a>
+                        </div>
                         <nav aria-label="Contenido de la página" className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-cyan-100">
                             <a href="#alcance" className={anchorClass}>Qué incluye</a>
                             <a href={`#${service.options.id}`} className={anchorClass}>{service.options.label}</a>

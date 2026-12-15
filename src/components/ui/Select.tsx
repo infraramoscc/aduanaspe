@@ -29,7 +29,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
                     ref={ref}
                     id={id}
                     className={cn(
-                        'w-full appearance-none rounded-2xl border bg-white px-4 py-3 text-slate-900 shadow-sm',
+                        'w-full min-w-0 rounded-2xl border bg-white px-4 py-3 text-slate-900 shadow-sm',
                         'transition duration-200',
                         'focus:border-slate-400 focus:outline-none focus:ring-4 focus:ring-slate-200/70',
                         'disabled:cursor-not-allowed disabled:bg-slate-100',

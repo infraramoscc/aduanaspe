@@ -11,7 +11,9 @@ test('public contact surfaces do not publish an email address', () => {
 });
 
 test('contact notifications reach the internal inbox and report delivery errors', async () => {
-    const source = read('src/lib/email.ts').replace("import { Resend } from 'resend';", `class Resend { emails = { send: async (payload) => { globalThis.__contactPayload = payload; return { error: globalThis.__contactError }; } }; }`);
+    const source = read('src/lib/email.ts')
+        .replace("import { getWhatsAppUrl } from './whatsapp';", "const getWhatsAppUrl = () => 'https://example.org/';")
+        .replace("import { Resend } from 'resend';", `class Resend { emails = { send: async (payload) => { globalThis.__contactPayload = payload; return { error: globalThis.__contactError }; } }; }`);
     const previous = process.env.RESEND_API_KEY;
     process.env.RESEND_API_KEY = 'test-only';
     try {

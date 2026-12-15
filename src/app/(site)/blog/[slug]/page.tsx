@@ -101,6 +101,7 @@ export default async function BlogPostPage({
     const rawContent = post.source === 'mdx' ? getMdxRawContent(slug) : null;
     const articleHeadings = extractHeadings(rawContent);
     const hasInlineServiceCta = hasServiceCtaOutsideFencedCode(rawContent);
+    const showDefaultOffers = !post.hideDefaultLeadCtas && !hasInlineServiceCta;
 
     const articleJsonLd = generateBlogPostJsonLd(post);
     const breadcrumbJsonLd = generateBlogBreadcrumbJsonLd(post);
@@ -214,24 +215,24 @@ export default async function BlogPostPage({
                                 </div>
                             )}
 
-                            {!post.hideDefaultLeadCtas && (
+                            {showDefaultOffers && (
                                 <div className="mt-12 rounded-[2rem] bg-[#1E1B4B] p-8 text-center shadow-2xl md:p-12 border border-[#3C3794] max-w-[82ch]">
                                     <h2 className="text-2xl font-bold text-white md:text-3xl">
-                                        ¿Te abruma la gestión documentaria?
+                                        ¿Ya tienes una operación en marcha?
                                     </h2>
                                     <p className="mt-4 text-lg text-slate-300">
-                                        Déjanos tu caso. Nuestros sectoristas se encargarán de evaluar tu operación y realizar los trámites por ti.
+                                        Cuéntanos qué necesitas mover y en qué etapa estás. Te orientamos sin costo antes de cotizar.
                                     </p>
                                     <Link
-                                        href="/contacto"
+                                        href="/evaluar"
                                         className="mt-8 inline-flex items-center justify-center rounded-full bg-emerald-400 px-8 py-4 text-base font-bold text-slate-900 shadow-lg transition-transform hover:-translate-y-1 hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-400/30"
                                     >
-                                        Cotizar mi operación ahora
+                                        Evaluar mi operación
                                     </Link>
                                 </div>
                             )}
 
-                            {!post.hideDefaultLeadCtas && !hasInlineServiceCta && (
+                            {showDefaultOffers && (
                                 <div className="mt-10 max-w-[82ch] border-t border-slate-200 pt-6">
                                     <ServiceCTA topic={post.topic} position="footer" />
                                 </div>

@@ -58,8 +58,8 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
     }
 
     return {
-        title: `${tool.title} | Proximamente | AduanasPE`,
-        description: `${tool.summary} Ficha de herramienta de AduanasPE actualmente en preparacion.`,
+        title: `${tool.title} | Próximamente | AduanasPE`,
+        description: `${tool.summary} Ficha de herramienta de AduanasPE actualmente en preparación.`,
         alternates: {
             canonical: `https://aduanaspe.com/herramientas/${tool.slug}/`,
         },
@@ -123,7 +123,7 @@ export default async function HerramientaPreviewPage({ params }: ToolPageProps) 
                     <div className="grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-start">
                         <div>
                             <div className="flex flex-wrap items-center gap-3">
-                                <span className="section-badge bg-white/84">Proximamente</span>
+                                <span className="section-badge bg-white/84">Próximamente</span>
                                 <span className={`rounded-full px-3 py-1 text-xs font-semibold ${accent.pill}`}>{tool.tradeFlow}</span>
                             </div>
 
@@ -161,7 +161,7 @@ export default async function HerramientaPreviewPage({ params }: ToolPageProps) 
                                     <p className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">Estado actual</p>
                                     <p className="mt-2 text-xl font-semibold text-slate-950">{tool.statusLabel}</p>
                                     <p className="mt-3 text-sm leading-7 text-slate-600">
-                                        Esta ficha ya existe para que el centro de herramientas tenga estructura clara mientras construimos el modulo real.
+                                        Puedes consultar al equipo mientras preparamos esta herramienta.
                                     </p>
                                 </div>
                             </div>
@@ -196,7 +196,7 @@ export default async function HerramientaPreviewPage({ params }: ToolPageProps) 
 
                     <div className="mt-12 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
                         <div className="service-card service-card-roomy service-blue">
-                            <span className="section-badge bg-white/84">Que deberia entregar</span>
+                            <span className="section-badge bg-white/84">Resultados previstos</span>
                             <div className="mt-4 space-y-4">
                                 {tool.outputs.map((output) => (
                                     <div key={output} className="service-card service-card-compact service-cyan">
@@ -215,14 +215,14 @@ export default async function HerramientaPreviewPage({ params }: ToolPageProps) 
                                 <div className="flex flex-wrap items-center gap-3">
                                     <span className="section-badge bg-white/84">Siguiente paso</span>
                                     <span className="rounded-full bg-[#fdecec] px-3 py-1 text-xs font-semibold text-[#b42318] ring-1 ring-[rgba(180,35,24,0.14)]">
-                                        Aun no disponible
+                                        Aún no disponible
                                     </span>
                                 </div>
                                 <h2 className="mt-4 text-2xl font-bold tracking-tight text-slate-950">
-                                    Esta herramienta aun no esta publicada.
+                                    Estamos preparando esta herramienta.
                                 </h2>
                                 <p className="mt-4 text-base leading-8 text-slate-600">
-                                    Estamos terminando su definicion para que cuando se libere sea realmente util para importadores y exportadores, no solo una pantalla bonita.
+                                    Si necesitas resolver una duda ahora, envíanos los datos de tu operación y te orientaremos.
                                 </p>
                                 <div className="mt-6 flex flex-wrap gap-3">
                                     <WhatsAppLink

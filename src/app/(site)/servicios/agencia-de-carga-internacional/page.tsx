@@ -143,9 +143,19 @@ export default function AgenciamientoCargaPage() {
                         <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-200 sm:text-lg">
                             Coordinamos el transporte marítimo o aéreo con tu proveedor y los operadores. Conoce qué hacemos en cada etapa y qué información recibes hasta la llegada.
                         </p>
-                        <a href="#proceso" className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-full bg-cyan-200 px-5 py-3 font-bold text-slate-950 hover:bg-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100">
-                            Ver cómo trabajamos <span aria-hidden="true">↓</span>
-                        </a>
+                        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+                            <WhatsAppLink
+                                route="agencia-de-carga-internacional-hero"
+                                serviceName="agencia-de-carga-internacional"
+                                customMessageBody="Tengo una consulta sobre un envío internacional y quisiera saber qué datos debo preparar."
+                                className="bg-emerald-300 text-slate-950 hover:bg-emerald-200 min-h-12 hover:translate-y-0 focus-visible:outline-cyan-100 motion-reduce:transition-none"
+                            >
+                                Consultar mi flete
+                            </WhatsAppLink>
+                            <a href="#proceso" className="inline-flex min-h-11 items-center gap-2 font-semibold text-cyan-100 underline underline-offset-4">
+                                Ver cómo trabajamos <span aria-hidden="true">↓</span>
+                            </a>
+                        </div>
                         <nav aria-label="Contenido de la página" className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-cyan-100">
                             <a href="#alcance" className={sectionLink}>Qué incluye</a>
                             <a href="#seguimiento" className={sectionLink}>Seguimiento</a>

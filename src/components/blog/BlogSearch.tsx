@@ -8,6 +8,9 @@ import { Container } from '@/components/layout/Container';
 
 interface BlogSearchProps {
     posts: BlogPostCard[];
+    page: number;
+    pageSize: number;
+    pagination: ReactNode;
     activeCategory?: BlogCategory;
     heroContent?: ReactNode;
     children?: ReactNode;
@@ -20,8 +23,13 @@ function normalize(value: string) {
         .replace(/[\u0300-\u036f]/g, '');
 }
 
-export function BlogSearch({ posts, activeCategory, heroContent, children }: BlogSearchProps) {
-    const [query, setQuery] = useState('');
+export function BlogSearch({ posts, page, pageSize, pagination, activeCategory, heroContent, children }: BlogSearchProps) {
+    const [query, updateQuery] = useState('');
+    const [limit, setLimit] = useState(pageSize);
+    function setQuery(value: string) {
+        updateQuery(value);
+        setLimit(pageSize);
+    }
     const deferredQuery = useDeferredValue(query);
 
     const filteredPosts = useMemo(() => {
@@ -30,19 +38,22 @@ export function BlogSearch({ posts, activeCategory, heroContent, children }: Blo
 
         return posts.filter((post) => {
             const haystack = normalize(
-                [post.title, post.description, post.category, ...post.tags].join(' ')
+                [post.title, post.description, post.category, post.topic, ...post.tags].join(' ')
             );
 
             return haystack.includes(needle);
         });
     }, [deferredQuery, posts]);
 
+    const searching = Boolean(deferredQuery.trim());
+    const start = searching ? 0 : (page - 1) * pageSize;
+    const visiblePosts = filteredPosts.slice(start, start + (searching ? limit : pageSize));
     const featuredPost = !deferredQuery.trim() && !activeCategory
-        ? filteredPosts.find((post) => post.featured) ?? filteredPosts[0]
+        ? visiblePosts.find((post) => post.featured) ?? visiblePosts[0]
         : null;
     const remainingPosts = featuredPost
-        ? filteredPosts.filter((post) => post.slug !== featuredPost.slug)
-        : filteredPosts;
+        ? visiblePosts.filter((post) => post.slug !== featuredPost.slug)
+        : visiblePosts;
 
     return (
         <div>
@@ -56,7 +67,7 @@ export function BlogSearch({ posts, activeCategory, heroContent, children }: Blo
                             {/* Massive Search Console */}
                             <div className="mt-12 w-full max-w-4xl rounded-[2rem] bg-[#1E1B4B] p-8 shadow-2xl md:p-12 border border-[#3C3794]">
                                 <label htmlFor="blog-search" className="sr-only">
-                                    Buscar articulos del blog
+                                    Buscar artículos del blog
                                 </label>
                                 <div className="relative group">
                                     <div className="absolute inset-y-0 left-0 flex items-center pl-6 pointer-events-none text-slate-400 group-focus-within:text-[#3C3794] transition-colors">
@@ -88,7 +99,7 @@ export function BlogSearch({ posts, activeCategory, heroContent, children }: Blo
                                     )}
                                 </div>
                                 <p className="mt-5 text-center text-sm font-medium text-emerald-300">
-                                    Busca entre todos nuestros artículos técnicos y guías operativas.
+                                    {activeCategory ? `Busca en todos los artículos de ${activeCategory}.` : 'Busca entre todos nuestros artículos técnicos y guías operativas.'}
                                 </p>
                             </div>
                         </div>
@@ -111,7 +122,7 @@ export function BlogSearch({ posts, activeCategory, heroContent, children }: Blo
 
                         <div className="w-full max-w-xl">
                             <label htmlFor="blog-search" className="sr-only">
-                                Buscar articulos del blog
+                                Buscar artículos del blog
                             </label>
                             <input
                                 id="blog-search"
@@ -144,9 +155,10 @@ export function BlogSearch({ posts, activeCategory, heroContent, children }: Blo
                         <h2 className="mt-2 text-2xl font-bold text-slate-950">
                             {deferredQuery.trim()
                                 ? `Coincidencias para "${deferredQuery.trim()}"`
-                                : activeCategory ?? 'Todos los articulos'}
+                                : activeCategory ?? 'Todos los artículos'}
                         </h2>
-                        <p className="mt-2 text-sm leading-7 text-slate-600">
+                        <p role="status" className="mt-2 text-sm leading-7 text-slate-600">
+                            {visiblePosts.length > 0 && `${start + 1}–${start + visiblePosts.length} de `}
                             {filteredPosts.length} resultado{filteredPosts.length === 1 ? '' : 's'}
                             {activeCategory ? ` dentro de ${activeCategory}.` : '.'}
                         </p>
@@ -158,7 +170,7 @@ export function BlogSearch({ posts, activeCategory, heroContent, children }: Blo
                             onClick={() => setQuery('')}
                             className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition-[border-color,background-color,color] hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-4"
                         >
-                            Limpiar busqueda
+                            Limpiar búsqueda
                         </button>
                     )}
                 </div>
@@ -185,19 +197,25 @@ export function BlogSearch({ posts, activeCategory, heroContent, children }: Blo
                             No encontramos coincidencias
                         </h3>
                         <p className="mt-3 text-slate-600">
-                            Prueba con otra palabra clave o limpia la busqueda para volver al listado actual.
+                            Prueba con otra palabra clave o limpia la búsqueda para volver al listado actual.
                         </p>
                         <button
                             type="button"
                             onClick={() => setQuery('')}
                             className="mt-6 inline-flex items-center justify-center rounded-full bg-[#3C3794] px-6 py-3 font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-[#2F2B77] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-4"
                         >
-                            Limpiar busqueda
+                            Limpiar búsqueda
                         </button>
                         </div>
                     )}
+                    {searching && visiblePosts.length < filteredPosts.length && (
+                        <button type="button" onClick={() => setLimit(limit + pageSize)} className="mx-auto mt-8 block min-h-11 rounded-full bg-indigo-800 px-6 py-3 font-bold text-white">
+                            Ver más resultados
+                        </button>
+                    )}
                 </Container>
             </section>
+            {!searching && pagination}
         </div>
     );
 }

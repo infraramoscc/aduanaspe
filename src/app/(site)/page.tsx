@@ -1,10 +1,13 @@
+import { SiteIcon } from '@/components/ui/SiteIcon';
+import { InlineAnalyticsPrompt } from '@/components/tracking/AnalyticsPreferences';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Container } from '@/components/layout';
 import { GA4_EVENTS, TrackedLink, WhatsAppLink } from '@/components/tracking';
 
+import { serviceGroups } from '@/content/serviceGroups';
 import { mainPageImages } from '@/content/mainPageImages';
-import { ROUTES } from '@/lib/routes';
+import { IMPORT_FROM_CHINA_GUIDE, ROUTES } from '@/lib/routes';
 
 export const metadata: Metadata = {
     title: 'Agencia de Aduanas y Carga Internacional en Perú | AduanasPE',
@@ -13,39 +16,31 @@ export const metadata: Metadata = {
     robots: { index: true, follow: true },
 };
 
-type HomeIconKind = 'customs' | 'cargo' | 'advice' | 'person' | 'clock' | 'location' | 'document';
+type HomeIconKind = 'advice' | 'person' | 'clock' | 'location' | 'document';
 
 const trustPoints: Array<{ icon: HomeIconKind; title: string; description: string }> = [
     { icon: 'advice', title: 'Orientación antes de cotizar', description: 'Primero confirmamos qué necesita tu operación' },
     { icon: 'person', title: 'Ejecutivo asignado', description: 'Un contacto centraliza la coordinación' },
-    { icon: 'clock', title: 'Primera respuesta en 1 hora', description: 'Durante el horario de atención' },
+    { icon: 'clock', title: 'WhatsApp en menos de 1 hora', description: 'Durante el horario de atención' },
     { icon: 'location', title: 'Base operativa en Callao', description: 'Atención y seguimiento a nivel nacional' },
 ];
 
 const buyerSituations = [
     { eyebrow: 'Antes de comprar', title: 'Estoy planificando', description: 'Quiero validar modalidad, requisitos y costos antes de comprometerme con un proveedor.', href: ROUTES.comercioExterior.importacion, action: 'Empezar con orientación' },
-    { eyebrow: 'Proveedor definido', title: 'Ya tengo proveedor', description: 'Tengo una proforma o datos de carga y necesito revisar alcance, ruta y servicio.', href: ROUTES.evaluar, action: 'Evaluar mi operación' },
+    { eyebrow: 'Proveedor definido', title: 'Ya tengo proveedor', description: 'Tengo una proforma o datos de carga y necesito revisar alcance, ruta y servicio.', href: `${ROUTES.evaluar}?etapa=proveedor_listo`, action: 'Evaluar mi operación' },
     { eyebrow: 'Operación en curso', title: 'Mi carga está en camino', description: 'Necesito preparar el despacho, ordenar documentos o coordinar la entrega local.', href: ROUTES.servicios.agenciamientoAduanas, action: 'Preparar el despacho' },
     { eyebrow: 'Incidencia aduanera', title: 'Tengo una observación de SUNAT', description: 'Recibí una notificación, duda razonable, requerimiento o posible multa.', href: ROUTES.servicios.multasAduanerasSunat, action: 'Revisar la incidencia' },
-] as const;
-
-const serviceGroups = [
-    { title: 'Aduanas', icon: 'customs' as const, description: 'Despacho, revisión documentaria y protección de la carga durante el traslado.', tone: 'indigo' as const, slugs: ['agenciamiento-aduanas', 'resguardo-aduanero'], image: mainPageImages.services.middle },
-    { title: 'Carga y transporte', icon: 'cargo' as const, description: 'Coordinación internacional y traslado nacional desde origen hasta tu almacén.', tone: 'cyan' as const, slugs: ['agencia-de-carga-internacional', 'transporte-de-carga'], image: mainPageImages.services.lower },
-    { title: 'Consultoría e incidencias', icon: 'advice' as const, description: 'Prevención de riesgos y respuesta técnica frente a observaciones de SUNAT.', tone: 'emerald' as const, slugs: ['consultoria-aduanera', 'ajuste-de-valor-aduanero', 'multas-aduaneras-sunat'], image: mainPageImages.trade.middle },
 ] as const;
 
 const faqs = [
     { question: '¿Qué información necesitan para evaluar una operación?', answer: 'Como punto de partida necesitamos saber qué mercancía moverás, origen y destino, modalidad si la conoces, peso o volumen aproximado y fecha estimada. Si aún no tienes todo, indica la etapa en la que estás.' },
     { question: '¿Puedo contratar solo flete, aduanas o transporte local?', answer: 'Sí. Primero delimitamos qué parte necesitas resolver y qué responsables u operadores intervienen. También podemos evaluar una coordinación integral cuando el caso lo requiera.' },
-    { question: '¿La respuesta en una hora incluye la cotización final?', answer: 'No necesariamente. El compromiso es una primera respuesta dentro del horario de atención. El tiempo de cotización depende de contar con información suficiente y de las tarifas que deban confirmarse.' },
+    { question: '¿La respuesta por WhatsApp incluye la cotización final?', answer: 'No necesariamente. Respondemos por WhatsApp en menos de una hora durante el horario de atención. El tiempo de cotización depende de contar con información suficiente y de las tarifas que deban confirmarse.' },
     { question: '¿Qué ocurre después de enviar mis datos?', answer: 'Revisamos el contexto, confirmamos alcance y viabilidad, pedimos solo la información faltante y te indicamos el siguiente paso. Antes de avanzar se aclaran responsabilidades, terceros involucrados y condiciones del servicio.' },
 ] as const;
 
 function HomeServiceIcon({ kind, className = '' }: { kind: HomeIconKind; className?: string }) {
     const common = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, className, 'aria-hidden': true };
-    if (kind === 'customs') return <svg {...common}><path d="M4 20h16M5.5 9.5h13M7 9.5V20m5-10.5V20m5-10.5V20M4.5 7 12 3l7.5 4v2.5h-15Z" /></svg>;
-    if (kind === 'cargo') return <svg {...common}><path d="M3 6.5h11v10H3zM14 10h3.5l3 3.5v3H14zM6.5 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10.5 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" /></svg>;
     if (kind === 'advice') return <svg {...common}><path d="M4 4h16v12H8l-4 4V4Zm4 4h8m-8 4h5" /></svg>;
     if (kind === 'person') return <svg {...common}><circle cx="12" cy="8" r="3" /><path d="M5.5 20c.7-4 2.9-6 6.5-6s5.8 2 6.5 6" /></svg>;
     if (kind === 'clock') return <svg {...common}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>;
@@ -179,6 +174,7 @@ export default function HomePage() {
     return (
         <>
             <HeroHome />
+            <InlineAnalyticsPrompt />
 
 
             <section id="confianza" className="scroll-mt-32 border-b border-[var(--home-border-soft)] bg-white py-8 text-[var(--home-ink)]">
@@ -255,18 +251,18 @@ export default function HomePage() {
                         {serviceGroups.map((group) => (
                             <div key={group.title} className="group relative flex flex-col rounded-[2rem] border border-[var(--home-border-soft)] bg-white shadow-md transition-all duration-300 hover:-translate-y-2 hover:border-[#3C3794] hover:shadow-2xl overflow-hidden">
                                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
-                                    <Image src={group.image.src} alt={group.image.alt} fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                                    <Image src={group.image.src} alt={group.image.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                                     <div className="absolute inset-0 bg-gradient-to-t from-[var(--home-ink)]/60 to-transparent" />
                                 </div>
                                 <div className="relative flex flex-1 flex-col p-6 sm:p-8 pt-10">
                                     <span className="absolute -top-10 left-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#3C3794] text-white shadow-[0_8px_16px_-6px_rgba(60,55,148,0.4)] transition-transform duration-300 group-hover:scale-110">
-                                        <HomeServiceIcon kind={group.icon} />
+                                        <SiteIcon name={group.icon} />
                                     </span>
                                     <h3 className="text-2xl font-extrabold tracking-tight text-[var(--home-ink)]">{group.title}</h3>
                                     <p className="mt-4 flex-1 text-base leading-relaxed text-[var(--home-muted)]">{group.description}</p>
                                     <div className="mt-8 pt-6 border-t border-[var(--home-border-soft)]">
-                                        <TrackedLink href={ROUTES.servicios.index} eventName={GA4_EVENTS.CLICK_CTA_TO_SERVICIOS} eventParams={{ location: 'home_service_card', service_group: group.tone }} className="flex items-center justify-between gap-4 font-bold text-[#3C3794] transition-colors hover:text-[#2F2B77] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3C3794]">
-                                            Explorar especialidad <span className="transition-transform duration-300 group-hover:translate-x-2"><ArrowIcon /></span>
+                                        <TrackedLink href={`${ROUTES.servicios.index}/#${group.id}`} eventName={GA4_EVENTS.CLICK_CTA_TO_SERVICIOS} eventParams={{ location: 'home_service_card', service_group: group.tone }} className="flex items-center justify-between gap-4 font-bold text-[#3C3794] transition-colors hover:text-[#2F2B77] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3C3794]">
+                                            Ver servicios <span className="sr-only">de {group.title}</span><span className="transition-transform duration-300 group-hover:translate-x-2"><ArrowIcon /></span>
                                         </TrackedLink>
                                     </div>
                                 </div>
@@ -294,7 +290,7 @@ export default function HomePage() {
                                 eventParams={{ location: 'home_evaluacion_banner' }}
                                 className="inline-flex min-h-14 items-center justify-center rounded-full bg-[#3C3794] px-8 font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#2F2B77] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3C3794]"
                             >
-                                Ir a la evaluación de operación
+                                Evaluar mi operación
                             </TrackedLink>
                         </div>
                     </div>
@@ -307,11 +303,13 @@ export default function HomePage() {
 
             <section className="home-final-field relative overflow-hidden border-y border-[var(--home-border-soft)] bg-[var(--home-canvas)] py-16 md:py-20">
                 <div aria-hidden="true" className="home-control-grid absolute inset-0 opacity-50" />
-                <Container size="lg" className="relative"><div className="mx-auto max-w-4xl text-center"><h2 className="text-balance text-4xl font-extrabold leading-[1.03] tracking-[-0.03em] text-[var(--home-ink)] md:text-6xl">Si tu caso es urgente, hablemos directamente</h2><p className="mx-auto mt-6 max-w-[62ch] text-lg leading-8 text-[var(--home-muted)]">Cuéntanos qué mercancía necesitas mover y en qué etapa estás. WhatsApp es una alternativa inmediata; para una evaluación ordenada, usa la página de evaluación.</p><div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row"><WhatsAppLink route="home-cta" messageKey="asesoria_gratis" variant="button">Hablar con un especialista</WhatsAppLink><TrackedLink href={ROUTES.evaluar} eventName={GA4_EVENTS.CLICK_CTA_TO_PRECOTIZACION} eventParams={{ location: 'home_final_cta' }} className="inline-flex min-h-14 items-center justify-center rounded-full border border-[#b8b3a7] bg-transparent px-7 py-3.5 font-bold text-[#172033] transition-colors hover:border-[#3c3794] hover:bg-white hover:text-[#3c3794] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3c3794]">Ir a evaluar operación</TrackedLink></div><ul className="home-final-proof mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-bold text-[var(--home-muted)]" aria-label="Condiciones de la orientación"><li>Primera respuesta en 1 hora hábil</li><li>Evaluación inicial sin costo</li><li>Alcance antes de cotizar</li></ul></div></Container>
+                <Container size="lg" className="relative"><div className="mx-auto max-w-4xl text-center"><h2 className="text-balance text-4xl font-extrabold leading-[1.03] tracking-[-0.03em] text-[var(--home-ink)] md:text-6xl">Si tu caso es urgente, hablemos directamente</h2><p className="mx-auto mt-6 max-w-[62ch] text-lg leading-8 text-[var(--home-muted)]">Cuéntanos qué mercancía necesitas mover y en qué etapa estás. WhatsApp es una alternativa inmediata; para una evaluación ordenada, usa la página de evaluación.</p><div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row"><WhatsAppLink route="home-cta" messageKey="asesoria_gratis" variant="button">Hablar con un especialista</WhatsAppLink><TrackedLink href={ROUTES.evaluar} eventName={GA4_EVENTS.CLICK_CTA_TO_PRECOTIZACION} eventParams={{ location: 'home_final_cta' }} className="inline-flex min-h-14 items-center justify-center rounded-full border border-[#b8b3a7] bg-transparent px-7 py-3.5 font-bold text-[#172033] transition-colors hover:border-[#3c3794] hover:bg-white hover:text-[#3c3794] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3c3794]">Evaluar mi operación</TrackedLink></div><ul className="home-final-proof mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-bold text-[var(--home-muted)]" aria-label="Condiciones de la orientación"><li>WhatsApp en menos de 1 hora en horario de atención</li><li>Evaluación inicial sin costo</li><li>Alcance antes de cotizar</li></ul></div></Container>
             </section>
 
             <section className="bg-[var(--home-education)] py-10 text-[var(--home-ink)] md:py-12">
-                <Container size="xl"><div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between"><div className="max-w-2xl"><h2 className="text-2xl font-extrabold tracking-[-0.02em] md:text-3xl">¿Aún estás investigando?</h2><p className="mt-3 leading-7 text-[var(--home-muted)]">Consulta guías sobre importación, costos, permisos y documentos antes de enviar una operación a evaluación.</p></div><TrackedLink href={ROUTES.blog} eventName={GA4_EVENTS.BLOG_CTA_CLICK} eventParams={{ location: 'home_blog' }} className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full border border-[#799a90] px-6 py-3 font-bold text-[#172033] transition-[background-color,color,border-color] hover:border-[#172033] hover:bg-[#172033] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#172033]">Ir a recursos y guías <ArrowIcon /></TrackedLink></div></Container>
+                <Container size="xl"><div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between"><div className="max-w-2xl"><h2 className="text-2xl font-extrabold tracking-[-0.02em] md:text-3xl">¿Aún estás investigando?</h2><p className="mt-3 leading-7 text-[var(--home-muted)]">Consulta nuestras guías sobre costos, permisos y documentos.</p>
+                        <TrackedLink href={IMPORT_FROM_CHINA_GUIDE.href} eventName={GA4_EVENTS.NAV_CLICK} eventParams={{ location: 'home_resources', label: IMPORT_FROM_CHINA_GUIDE.label }} className="inline-flex min-h-11 items-center font-bold text-indigo-800 underline underline-offset-4">Guía para importar de China a Perú</TrackedLink>
+                    </div><TrackedLink href={ROUTES.blog} eventName={GA4_EVENTS.BLOG_CTA_CLICK} eventParams={{ location: 'home_blog' }} className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full border border-[#799a90] px-6 py-3 font-bold text-[#172033] transition-[background-color,color,border-color] hover:border-[#172033] hover:bg-[#172033] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#172033]">Ir a recursos y guías <ArrowIcon /></TrackedLink></div></Container>
             </section>
         </>
     );

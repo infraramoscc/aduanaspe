@@ -7,14 +7,11 @@ const read = path => readFileSync(path, 'utf8');
 test('home makes the service offer explicit before educational content', () => {
     const page = read('src/app/(site)/page.tsx');
     const styles = read('src/app/globals.css');
-    assert.match(page, /Flete, aduanas y entrega local coordinados para tu operación en Perú/);
-    assert.match(page, /href="#evaluar"/);
-    assert.match(page, /id="confianza"/);
-    assert.match(page, /id="evaluar"/);
-    assert.match(page, /href="#servicios"/);
-    assert.match(page, /id="servicios"/);
+    const groups = read('src/content/serviceGroups.ts');
+    assert.match(page, /<HeroHome [^>]*>[\s\S]*id="confianza"[\s\S]*id="servicios"[\s\S]*href=\{ROUTES.blog\}/);
+    assert.match(page, /href=\{ROUTES.evaluar\}/);
     for (const serviceGroup of ['Aduanas', 'Carga y transporte', 'Consultoría e incidencias']) {
-        assert.match(page, new RegExp(`title: '${serviceGroup}'`));
+        assert.match(groups, new RegExp(`title: '${serviceGroup}'`));
     }
     for (const serviceSlug of [
         'agenciamiento-aduanas',
@@ -25,33 +22,30 @@ test('home makes the service offer explicit before educational content', () => {
         'ajuste-de-valor-aduanero',
         'multas-aduaneras-sunat',
     ]) {
-        assert.match(page, new RegExp(`'${serviceSlug}'`));
+        assert.match(groups, new RegExp(`'${serviceSlug}'`));
     }
     assert.match(page, /href=\{ROUTES.blog\}/);
     assert.doesNotMatch(page, /items=\{comercioExteriorCategories\}/);
-    assert.match(page, /home-control-hero/);
+    assert.match(page, /<InlineAnalyticsPrompt/);
     assert.doesNotMatch(page, /home-route-line|home-route-node/);
-    assert.match(page, /home-service-route/);
+    assert.match(page, /home_service_card/);
     assert.match(page, /function HomeServiceIcon/);
     assert.doesNotMatch(page, /[👤⚡📍🧾]/u);
     assert.doesNotMatch(styles, /home-route-line|home-route-node|@keyframes routeTrace/);
     assert.match(styles, /\.home-control-grid/);
     assert.match(styles, /prefers-reduced-motion: reduce/);
     assert.ok(page.indexOf('id="confianza"') < page.indexOf('id="servicios"'));
-    assert.ok(page.indexOf('id="evaluar"') < page.indexOf('href={ROUTES.blog}'));
 });
-test('home presents a full-bleed logistics image with readable narrow-screen controls', () => {
-    const page = read('src/app/(site)/page.tsx');
+test('home keeps the responsive logistics image below the mobile actions', () => {
+    const hero = read('src/components/sections/HeroHome.tsx');
     const header = read('src/components/layout/Header.tsx');
     const styles = read('src/app/globals.css');
-    assert.match(page, /home-full-hero/);
-    assert.match(page, /home-full-hero-overlay/);
-    assert.match(page, /sizes="100vw"/);
-    assert.match(page, /min-h-\[590px\].*md:min-h-\[650px\].*lg:min-h-\[700px\]/);
-    assert.match(page, /max-\[380px\]:text-\[2\.45rem\]/);
-    assert.match(page, /grid-cols-1.*sm:grid-cols-2.*xl:grid-cols-4/);
+    assert.match(hero, /Consult[a-z]+ por WhatsApp[\s\S]*Evaluar mi operación[\s\S]*<Image/);
+    assert.match(hero, /sizes="[^"]*47vw, 100vw"/);
+    assert.match(hero, /lg:grid-cols-/);
+    assert.match(hero, /min-h-12 items-center justify-center/);
     assert.match(header, /min-h-11 min-w-11/);
-    assert.match(styles, /\.home-full-hero-overlay/);
+    assert.match(hero, /text-emerald-300/);
     assert.match(styles, /@media \(pointer: coarse\)/);
     assert.match(styles, /@media \(hover: none\)/);
 });
@@ -106,34 +100,26 @@ test('home restores brand energy through purposeful color regions', () => {
     ]) {
         assert.match(styles, new RegExp(`${token}:`));
     }
-    for (const visualRole of [
-        'home-full-hero',
-        'home-full-hero-overlay',
-        'home-trust-strip',
-        'home-services-field',
-        'home-team-field',
-        'home-final-field',
-    ]) {
+    for (const visualRole of ['home-services-field', 'home-control-grid', 'home-final-field']) {
         assert.match(page, new RegExp(visualRole));
-        assert.match(styles, new RegExp(`\\.${visualRole}`));
+        assert.ok(styles.includes('.' + visualRole));
     }
-    for (const tone of ['indigo', 'cyan', 'emerald']) {
-        assert.match(page, new RegExp(`tone: '${tone}'`));
-        assert.match(styles, new RegExp(`data-tone="${tone}"`));
-    }
+    const hero = read('src/components/sections/HeroHome.tsx');
+    assert.match(hero, /bg-emerald-300/);
+    assert.match(hero, /bg-\[#171634\]/);
 });
-test('home service directory uses the full container for fast service selection', () => {
+test('each home specialty targets its own section and the directory covers all services exactly once', () => {
     const page = read('src/app/(site)/page.tsx');
-    const styles = read('src/app/globals.css');
-    assert.match(page, /home-services-intro/);
-    assert.match(page, /home-service-directory/);
-    assert.match(page, /home-service-links/);
-    assert.match(page, /md:grid-cols-\[240px_minmax\(0,1fr\)\]/);
-    assert.match(page, /text-xl font-extrabold/);
-    assert.match(page, /min-h-24/);
-    assert.doesNotMatch(page, /lg:sticky lg:top-40/);
-    assert.match(styles, /\.home-service-directory/);
-    assert.match(styles, /\.home-service-link:hover/);
+    const hub = read('src/app/(site)/servicios/page.tsx');
+    const groups = read('src/content/serviceGroups.ts');
+    const services = read('src/content/services.ts');
+    assert.match(page, /ROUTES\.servicios\.index\}\/\#\$\{group\.id\}/);
+    assert.match(hub, /id=\{group\.id\}/);
+    const ids = [...groups.matchAll(/id: '([^']+)'/g)].map(match => match[1]);
+    assert.equal(new Set(ids).size, 3);
+    const grouped = [...groups.matchAll(/slugs: \[([^\]]+)\]/g)].flatMap(match => [...match[1].matchAll(/'([^']+)'/g)].map(item => item[1]));
+    const slugs = [...services.matchAll(/slug: '([^']+)'/g)].map(match => match[1]);
+    assert.deepEqual(grouped.sort(), slugs.sort());
 });
 test('root metadata supports safe areas and browser chrome theming', () => {
     const layout = read('src/app/layout.tsx');

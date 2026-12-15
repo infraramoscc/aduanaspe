@@ -70,39 +70,21 @@ const toolButtonClass =
 const whatsAppButtonClass =
     'inline-flex items-center justify-center rounded-full bg-[#10aa6b] px-5 py-3 text-sm font-semibold text-white shadow-[0_16px_30px_rgba(0,245,160,0.18)] transition-all hover:-translate-y-0.5 hover:bg-[#0d8f5a]';
 
-function getBadgeClass(badge?: string) {
-    if (!badge) {
-        return '';
-    }
-
-    if (/alta demanda/i.test(badge)) {
-        return 'bg-[#fdecec] text-[#b42318] ring-1 ring-[rgba(180,35,24,0.14)]';
-    }
-
-    return 'bg-[rgba(255,228,228,0.96)] text-[#cf5858] ring-1 ring-[rgba(255,107,107,0.18)]';
+function getStatusClass(status: string) {
+    return status === 'Disponible'
+        ? 'bg-emerald-100 text-emerald-900'
+        : 'bg-slate-100 text-slate-700';
 }
 
-function getStatusClass(status: string) {
-    if (/curacion/i.test(status)) {
-        return 'bg-[#fdecec] text-[#b42318] ring-1 ring-[rgba(180,35,24,0.14)]';
-    }
-
-    if (/diseño/i.test(status)) {
-        return 'bg-[rgba(255,241,241,0.96)] text-[#cf5858] ring-1 ring-[rgba(255,107,107,0.14)]';
-    }
-
-    if (/release|listo/i.test(status)) {
-        return 'bg-[rgba(224,249,255,0.96)] text-[#0b5f82] ring-1 ring-[rgba(0,212,255,0.16)]';
-    }
-
-    return 'bg-[#f7f7f9] text-slate-600 ring-1 ring-[rgba(23,32,51,0.06)]';
+function normalizeSearch(value: string) {
+    return value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
 function ToolsExplorer() {
     const [query, setQuery] = useState('');
     const [activeCategory, setActiveCategory] = useState<CategoryFilter>('todos');
 
-    const normalizedQuery = query.trim().toLowerCase();
+    const normalizedQuery = normalizeSearch(query);
     const activeCategoryConfig =
         activeCategory === 'todos' ? null : toolCategories.find((category) => category.slug === activeCategory) ?? null;
 
@@ -116,7 +98,7 @@ function ToolsExplorer() {
             return true;
         }
 
-        const haystack = [
+        const haystack = normalizeSearch([
             tool.title,
             tool.summary,
             tool.tradeFlow,
@@ -127,13 +109,10 @@ function ToolsExplorer() {
             ...tool.outputs,
             ...tool.searchTerms,
         ]
-            .join(' ')
-            .toLowerCase();
+            .join(' '));
 
         return haystack.includes(normalizedQuery);
     });
-
-    const visibleFeatured = filteredTools.filter((tool) => tool.featured).slice(0, 3);
 
     return (
         <section id="catalogo-herramientas" className="bg-[#f8f6f1] py-16 md:py-20">
@@ -141,9 +120,9 @@ function ToolsExplorer() {
                 <div className="service-card service-card-roomy service-cyan">
                     <div className="flex flex-col gap-5">
                         <div>
-                            <span className="section-badge bg-white/82">Catalogo</span>
+                            <span className="section-badge bg-white/82">Catálogo</span>
                             <h2 className="text-2xl font-bold tracking-tight text-slate-950 md:text-4xl">
-                                Busca, filtra y entra a la herramienta que mas te sirva.
+                                Busca una herramienta
                             </h2>
                         </div>
 
@@ -205,85 +184,6 @@ function ToolsExplorer() {
                     </div>
                 </div>
 
-                {visibleFeatured.length > 0 && (
-                    <div className="mt-12">
-                        <div className="mb-6">
-                            <span className="section-badge bg-white/82">Destacadas</span>
-                            <h3 className="text-2xl font-bold text-slate-950 md:text-3xl">Accesos rapidos</h3>
-                        </div>
-
-                        <div className="grid gap-5 lg:grid-cols-3">
-                            {visibleFeatured.map((tool) => {
-                                const category = toolCategories.find((item) => item.slug === tool.category)!;
-                                const accent = accentClasses[category.accent];
-
-                                return (
-                                    <article
-                                        key={tool.slug}
-                                        className={cn(
-                                            'service-card service-card-roomy group',
-                                            serviceAccentClasses[category.accent],
-                                            accent.border,
-                                        )}
-                                    >
-                                        <div className={cn('absolute inset-x-0 top-0 h-1 bg-gradient-to-r', accent.topLine)} />
-                                        <div className={cn('pointer-events-none absolute left-6 right-6 bottom-0 h-24 translate-y-10 blur-3xl opacity-0 transition-opacity duration-300', accent.orb, 'group-hover:opacity-100')} />
-
-                                        <div className="relative z-10 flex items-start justify-between gap-4">
-                                            <ToolGlyph icon={tool.icon} accent={category.accent} />
-                                            <div className="flex flex-wrap justify-end gap-2">
-                                                <span className={cn('rounded-full px-3 py-1 text-xs font-semibold', accent.pill)}>
-                                                    {tool.tradeFlow}
-                                                </span>
-                                                {tool.badge && (
-                                                    <span className={cn('rounded-full px-3 py-1 text-xs font-semibold', getBadgeClass(tool.badge))}>
-                                                        {tool.badge}
-                                                    </span>
-                                                )}
-                                            </div>
-                                        </div>
-
-                                        <div className="relative z-10">
-                                            <h4 className={cn('mt-5 text-xl font-semibold text-slate-950 transition-colors', tool.badge ? accent.title : '')}>{tool.title}</h4>
-                                            <p className="mt-3 text-sm leading-7 text-slate-600">{tool.summary}</p>
-
-                                            <div className="mt-5 space-y-3 rounded-[22px] bg-[#fcfcfd] p-4 ring-1 ring-[rgba(23,32,51,0.05)]">
-                                                <div>
-                                                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Ideal para</p>
-                                                    <p className="mt-1 text-sm leading-6 text-slate-700">{tool.idealFor}</p>
-                                                </div>
-                                                <div>
-                                                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Cuando usarla</p>
-                                                    <p className="mt-1 text-sm leading-6 text-slate-700">{tool.whenToUse}</p>
-                                                </div>
-                                            </div>
-
-                                            <div className="mt-6 flex flex-wrap items-center gap-4">
-                                                <TrackedLink
-                                                    href={`/herramientas/${tool.slug}`}
-                                                    eventName={GA4_EVENTS.NAV_CLICK}
-                                                    eventParams={{ location: 'tools_featured_card', label: tool.slug }}
-                                                    className={toolButtonClass}
-                                                >
-                                                    Ver herramienta
-                                                </TrackedLink>
-                                                <TrackedLink
-                                                    href={tool.relatedHref}
-                                                    eventName={GA4_EVENTS.NAV_CLICK}
-                                                    eventParams={{ location: 'tools_featured_related', label: tool.relatedHref }}
-                                                    className={cn('text-sm font-semibold transition-colors', accent.link)}
-                                                >
-                                                    {tool.relatedLabel}
-                                                </TrackedLink>
-                                            </div>
-                                        </div>
-                                    </article>
-                                );
-                            })}
-                        </div>
-                    </div>
-                )}
-
                 <div className="mt-14 space-y-12">
                     {toolCategories.map((category) => {
                         const categoryTools = filteredTools.filter((tool) => tool.category === category.slug);
@@ -341,7 +241,7 @@ function ToolsExplorer() {
                                                         <p className="mt-1 text-sm leading-6 text-slate-700">{tool.idealFor}</p>
                                                     </div>
                                                     <div>
-                                                        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Cuando usarla</p>
+                                                        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Cuándo usarla</p>
                                                         <p className="mt-1 text-sm leading-6 text-slate-700">{tool.whenToUse}</p>
                                                     </div>
                                                 </div>
@@ -353,7 +253,7 @@ function ToolsExplorer() {
                                                         eventParams={{ location: 'tools_grid_card', label: tool.slug }}
                                                         className={toolButtonClass}
                                                     >
-                                                        Ver herramienta
+                                                        {tool.statusLabel === 'Disponible' ? 'Abrir simulador' : 'Ver avance'}
                                                     </TrackedLink>
                                                     <TrackedLink
                                                         href={tool.relatedHref}
@@ -361,7 +261,7 @@ function ToolsExplorer() {
                                                         eventParams={{ location: 'tools_grid_related', label: tool.relatedHref }}
                                                         className={cn('text-sm font-semibold transition-colors', accent.link)}
                                                     >
-                                                        Relacionado
+                                                        {tool.relatedLabel}
                                                     </TrackedLink>
                                                 </div>
                                             </div>
@@ -377,7 +277,7 @@ function ToolsExplorer() {
                     <div className="service-card service-card-spacious service-pink mt-12 text-center">
                         <p className="text-lg font-semibold text-slate-900">No encontramos una coincidencia exacta.</p>
                         <p className="mt-3 text-slate-600">
-                            Si haces esta consulta con frecuencia, cuentanosla y la priorizamos dentro del centro.
+                            Prueba con otra palabra o cuéntanos qué necesitas calcular.
                         </p>
                         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                             <TrackedLink
