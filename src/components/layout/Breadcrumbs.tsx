@@ -24,7 +24,7 @@ function generateBreadcrumbs(pathname: string): BreadcrumbItem[] {
         'comercio-exterior': 'Comercio Exterior',
         'herramientas': 'Herramientas',
         'contacto': 'Contacto',
-        'agenciamiento-aduanas': 'Agenciamiento de Aduanas',
+        'agenciamiento-aduanas': 'Despacho aduanero',
         'agencia-de-carga-internacional': 'Agencia de Carga Internacional',
         'transporte-de-carga': 'Transporte de Carga',
         'resguardo-aduanero': 'Resguardo Aduanero',
