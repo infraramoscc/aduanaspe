@@ -44,7 +44,7 @@ export function HeroHome() {
     return (
         <section
             aria-labelledby="home-hero-title"
-            className="relative isolate -mt-16 overflow-hidden bg-[#171634] pt-16 text-white sm:-mt-[108px] sm:pt-[108px]"
+            className="relative isolate -mt-16 overflow-hidden bg-[#171634] pt-16 text-white"
         >
             <div
                 aria-hidden="true"

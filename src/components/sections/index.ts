@@ -6,3 +6,4 @@ export { TrustBar, type TrustBarProps, type TrustPoint } from './TrustBar';
 export { SplitFeature, type SplitFeatureProps } from './SplitFeature';
 export { HeroHome } from './HeroHome';
 
+export { TrustProof } from './TrustProof';

@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { HEADER_NAV_GROUPS, ROUTES } from '@/lib/routes';
 import { Container } from './Container';
 import { cn } from '@/lib/utils';
-import { TrackedLink, WhatsAppLink, GA4_EVENTS } from '@/components/tracking';
+import { TrackedLink, GA4_EVENTS } from '@/components/tracking';
 
 function Header() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -38,24 +38,6 @@ function Header() {
                 ? 'bg-[#1E1B4B]/95 backdrop-blur-md border-white/20 shadow-[0_4px_32px_rgba(0,0,0,0.3)]'
                 : 'bg-transparent border-white/10'
         )}>
-            <div className="hidden border-b border-white/10 bg-[#3C3794] text-white sm:block">
-                <Container>
-                    <div className="flex h-11 items-center justify-between gap-2">
-                        <p className="w-full max-w-full text-sm font-medium leading-5 text-slate-100 md:w-auto">
-                            ¿Dudas sobre comercio exterior? Te orientamos sin costo.
-                            <span className="hidden text-slate-200 xl:inline"> Sin compromiso y antes de cotizar cualquier servicio.</span>
-                        </p>
-                        <WhatsAppLink
-                            messageKey="asesoria_gratis"
-                            variant="link"
-                            className="min-h-11 shrink-0 text-sm font-semibold text-emerald-300 hover:text-emerald-200"
-                        >
-                            Resolver mis dudas
-                        </WhatsAppLink>
-                    </div>
-                </Container>
-            </div>
-
             <Container>
                 <div className="flex h-16 items-center justify-between">
                     <TrackedLink
@@ -144,7 +126,7 @@ function Header() {
                     onKeyDown={handleMobileMenuKeyDown}
                     className={cn(
                         'mobile-menu-panel overflow-hidden bg-white transition-[max-height,box-shadow] duration-300 lg:hidden',
-                        mobileMenuOpen ? 'max-h-[calc(100vh-64px)] overflow-y-auto overscroll-contain pb-4 shadow-[0_22px_38px_-28px_rgba(15,23,42,0.65)] sm:max-h-[calc(100vh-108px)]' : 'max-h-0 shadow-none'
+                        mobileMenuOpen ? 'max-h-[calc(100vh-64px)] overflow-y-auto overscroll-contain pb-4 shadow-[0_22px_38px_-28px_rgba(15,23,42,0.65)]' : 'max-h-0 shadow-none'
                     )}
                 >
                     <nav aria-label="Navegación principal móvil" className="flex flex-col border-t border-slate-200 pt-2">

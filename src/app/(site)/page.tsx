@@ -27,7 +27,7 @@ const trustPoints: Array<{ icon: HomeIconKind; title: string; description: strin
 
 const buyerSituations = [
     { eyebrow: 'Antes de comprar', title: 'Estoy planificando', description: 'Quiero validar modalidad, requisitos y costos antes de comprometerme con un proveedor.', href: ROUTES.comercioExterior.importacion, action: 'Empezar con orientación' },
-    { eyebrow: 'Proveedor definido', title: 'Ya tengo proveedor', description: 'Tengo una proforma o datos de carga y necesito revisar alcance, ruta y servicio.', href: `${ROUTES.evaluar}?etapa=proveedor_listo`, action: 'Evaluar mi operación' },
+    { eyebrow: 'Proveedor definido', title: 'Ya tengo proveedor', description: 'Tengo una proforma o datos de carga y necesito revisar alcance, ruta y servicio.', href: `${ROUTES.evaluar}?etapa=proveedor_listo`, action: 'Revisar mi proforma' },
     { eyebrow: 'Operación en curso', title: 'Mi carga está en camino', description: 'Necesito preparar el despacho, ordenar documentos o coordinar la entrega local.', href: ROUTES.servicios.agenciamientoAduanas, action: 'Preparar el despacho' },
     { eyebrow: 'Incidencia aduanera', title: 'Tengo una observación de SUNAT', description: 'Recibí una notificación, duda razonable, requerimiento o posible multa.', href: ROUTES.servicios.multasAduanerasSunat, action: 'Revisar la incidencia' },
 ] as const;
@@ -167,7 +167,7 @@ function IllusSunatAlerta() {
     );
 }
 
-import { HeroHome } from '@/components/sections';
+import { HeroHome, TrustProof } from '@/components/sections';
 
 export default function HomePage() {
     const homeImages = mainPageImages.home;
@@ -277,39 +277,32 @@ export default function HomePage() {
                 <Container size="xl" className="relative"><div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-20"><div className="relative"><div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-[#1E1B4B] shadow-[0_24px_55px_-32px_rgba(0,0,0,0.75)]"><Image src={homeImages.middle.src} alt={homeImages.middle.alt} fill sizes="(min-width: 1280px) 650px, (min-width: 1024px) 52vw, calc(100vw - 2rem)" className="object-cover opacity-90 transition-opacity duration-700 hover:opacity-100" style={{ objectPosition: homeImages.middle.objectPosition ?? 'center' }} /><div className="absolute inset-0 rounded-[1.5rem] ring-1 ring-inset ring-white/10" /><div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,transparent_55%,rgba(23,32,51,0.34))]" /></div><div className="relative -mt-14 ml-5 max-w-sm rounded-2xl bg-white p-6 text-[var(--home-ink)] shadow-2xl sm:ml-10"><p className="text-lg font-extrabold leading-snug">No cotizamos a ciegas.</p><p className="mt-2 text-sm leading-6 text-[var(--home-muted)]">Primero ordenamos los datos, responsables y riesgos que pueden cambiar la operación.</p></div></div><div className="max-w-xl"><p className="text-sm font-extrabold uppercase tracking-[0.14em] text-emerald-300">Qué recibes</p><h2 className="mt-3 text-balance text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] md:text-6xl">Coordinación con responsables y siguiente paso</h2><p className="mt-6 max-w-[58ch] text-lg leading-8 text-slate-300">Un ejecutivo centraliza la conversación y te explica qué se revisará, qué información falta y qué parte corresponde a cada operador.</p><ol className="home-team-steps mt-9 border-t border-white/20">{[['Revisamos tu caso', 'Mercancía, ruta, etapa, documentos y riesgos que cambian la decisión.'], ['Definimos el alcance', 'Aclaramos servicio, responsables, terceros, inclusiones y datos pendientes.'], ['Coordinamos y reportamos', 'Te informamos estado, contexto, incidencias y siguiente paso.']].map(([title, description], index) => <li key={title} className="grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-b border-white/20 py-5 sm:grid-cols-[3rem_190px_minmax(0,1fr)] sm:gap-6"><span aria-hidden="true" className="flex h-[2.25rem] w-[2.25rem] items-center justify-center rounded-full bg-white/10 text-xs font-bold tracking-[0.08em] text-emerald-300 ring-1 ring-inset ring-white/20">{String(index + 1).padStart(2, '0')}</span><strong className="text-white">{title}</strong><span className="col-start-2 text-slate-300 sm:col-start-auto">{description}</span></li>)}</ol></div></div></Container>
             </section>
 
-            <section className="border-b border-[var(--home-border-soft)] bg-[var(--home-canvas)] py-16 md:py-24">
-                <Container size="md">
-                    <div className="flex flex-col items-center text-center rounded-[2rem] border border-[var(--home-border-soft)] bg-white p-8 shadow-sm sm:p-12">
-                        <p className="text-sm font-extrabold uppercase tracking-[0.14em] text-[var(--home-brand)]">Evaluación inicial</p>
-                        <h2 className="mt-4 text-balance text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] text-[var(--home-ink)] md:text-4xl">¿Listo para revisar tu caso?</h2>
-                        <p className="mt-4 text-lg leading-8 text-[var(--home-muted)] max-w-2xl">Confirmamos si el caso es viable, qué servicio corresponde y qué información falta para poder cotizar adecuadamente.</p>
-                        <div className="mt-8 flex justify-center">
-                            <TrackedLink
-                                href={ROUTES.evaluar}
-                                eventName={GA4_EVENTS.CLICK_CTA_TO_PRECOTIZACION}
-                                eventParams={{ location: 'home_evaluacion_banner' }}
-                                className="inline-flex min-h-14 items-center justify-center rounded-full bg-[#3C3794] px-8 font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#2F2B77] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3C3794]"
-                            >
-                                Evaluar mi operación
-                            </TrackedLink>
-                        </div>
-                    </div>
-                </Container>
-            </section>
+            <TrustProof />
 
             <section aria-labelledby="faq-titulo" className="bg-white py-16 md:py-20">
                 <Container size="lg"><div className="mx-auto max-w-4xl"><div className="text-center"><p className="text-sm font-extrabold uppercase tracking-[0.14em] text-[var(--home-brand)]">Antes de enviar tus datos</p><h2 id="faq-titulo" className="mt-3 text-balance text-4xl font-extrabold tracking-[-0.03em] text-[var(--home-ink)] md:text-5xl">Preguntas frecuentes sobre la evaluación</h2></div><div className="mt-10 divide-y divide-[var(--home-border)] border-y border-[var(--home-border)]">{faqs.map((faq) => <details key={faq.question} className="group py-5"><summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-5 text-lg font-extrabold text-[var(--home-ink)]">{faq.question}<span aria-hidden="true" className="text-2xl font-medium text-[var(--home-brand)] transition-transform group-open:rotate-45">+</span></summary><p className="max-w-3xl pb-2 pr-12 pt-3 leading-7 text-[var(--home-muted)]">{faq.answer}</p></details>)}</div></div></Container>
             </section>
 
-            <section className="home-final-field relative overflow-hidden border-y border-[var(--home-border-soft)] bg-[var(--home-canvas)] py-16 md:py-20">
+            <section aria-labelledby="cta-final-titulo" className="home-final-field relative overflow-hidden border-t border-[var(--home-border-soft)] bg-[var(--home-canvas)] py-16 md:py-20">
                 <div aria-hidden="true" className="home-control-grid absolute inset-0 opacity-50" />
-                <Container size="lg" className="relative"><div className="mx-auto max-w-4xl text-center"><h2 className="text-balance text-4xl font-extrabold leading-[1.03] tracking-[-0.03em] text-[var(--home-ink)] md:text-6xl">Si tu caso es urgente, hablemos directamente</h2><p className="mx-auto mt-6 max-w-[62ch] text-lg leading-8 text-[var(--home-muted)]">Cuéntanos qué mercancía necesitas mover y en qué etapa estás. WhatsApp es una alternativa inmediata; para una evaluación ordenada, usa la página de evaluación.</p><div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row"><WhatsAppLink route="home-cta" messageKey="asesoria_gratis" variant="button">Hablar con un especialista</WhatsAppLink><TrackedLink href={ROUTES.evaluar} eventName={GA4_EVENTS.CLICK_CTA_TO_PRECOTIZACION} eventParams={{ location: 'home_final_cta' }} className="inline-flex min-h-14 items-center justify-center rounded-full border border-[#b8b3a7] bg-transparent px-7 py-3.5 font-bold text-[#172033] transition-colors hover:border-[#3c3794] hover:bg-white hover:text-[#3c3794] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3c3794]">Evaluar mi operación</TrackedLink></div><ul className="home-final-proof mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-bold text-[var(--home-muted)]" aria-label="Condiciones de la orientación"><li>WhatsApp en menos de 1 hora en horario de atención</li><li>Evaluación inicial sin costo</li><li>Alcance antes de cotizar</li></ul></div></Container>
-            </section>
-
-            <section className="bg-[var(--home-education)] py-10 text-[var(--home-ink)] md:py-12">
-                <Container size="xl"><div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between"><div className="max-w-2xl"><h2 className="text-2xl font-extrabold tracking-[-0.02em] md:text-3xl">¿Aún estás investigando?</h2><p className="mt-3 leading-7 text-[var(--home-muted)]">Consulta nuestras guías sobre costos, permisos y documentos.</p>
-                        <TrackedLink href={IMPORT_FROM_CHINA_GUIDE.href} eventName={GA4_EVENTS.NAV_CLICK} eventParams={{ location: 'home_resources', label: IMPORT_FROM_CHINA_GUIDE.label }} className="inline-flex min-h-11 items-center font-bold text-indigo-800 underline underline-offset-4">Guía para importar de China a Perú</TrackedLink>
-                    </div><TrackedLink href={ROUTES.blog} eventName={GA4_EVENTS.BLOG_CTA_CLICK} eventParams={{ location: 'home_blog' }} className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full border border-[#799a90] px-6 py-3 font-bold text-[#172033] transition-[background-color,color,border-color] hover:border-[#172033] hover:bg-[#172033] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#172033]">Ir a recursos y guías <ArrowIcon /></TrackedLink></div></Container>
+                <Container size="lg" className="relative">
+                    <div className="mx-auto max-w-4xl text-center">
+                        <p className="text-sm font-extrabold uppercase tracking-[0.14em] text-[var(--home-brand)]">Evaluación inicial sin costo</p>
+                        <h2 id="cta-final-titulo" className="mt-3 text-balance text-4xl font-extrabold leading-[1.03] tracking-[-0.03em] text-[var(--home-ink)] md:text-6xl">¿Listo para revisar tu caso?</h2>
+                        <p className="mx-auto mt-6 max-w-[62ch] text-lg leading-8 text-[var(--home-muted)]">Confirmamos si es viable, qué servicio corresponde y qué información falta para cotizar. Si es urgente, escríbenos por WhatsApp.</p>
+                        <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+                            <TrackedLink href={ROUTES.evaluar} eventName={GA4_EVENTS.CLICK_CTA_TO_PRECOTIZACION} eventParams={{ location: 'home_final_cta' }} className="inline-flex min-h-14 items-center justify-center rounded-full bg-[#3C3794] px-8 font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#2F2B77] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3C3794]">Evaluar mi operación</TrackedLink>
+                            <WhatsAppLink route="home-cta" messageKey="asesoria_gratis" variant="button" className="min-h-14 justify-center px-8">Escribir por WhatsApp</WhatsAppLink>
+                        </div>
+                        <ul className="home-final-proof mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-bold text-[var(--home-muted)]" aria-label="Condiciones de la orientación"><li>WhatsApp en menos de 1 hora en horario de atención</li><li>Alcance confirmado antes de cotizar</li></ul>
+                        <p className="mt-10 border-t border-[var(--home-border-soft)] pt-6 text-sm leading-6 text-[var(--home-muted)]">
+                            ¿Aún estás investigando? Lee la{' '}
+                            <TrackedLink href={IMPORT_FROM_CHINA_GUIDE.href} eventName={GA4_EVENTS.NAV_CLICK} eventParams={{ location: 'home_resources', label: IMPORT_FROM_CHINA_GUIDE.label }} className="font-bold text-[#3C3794] underline underline-offset-4">guía para importar de China a Perú</TrackedLink>
+                            {' '}o revisa{' '}
+                            <TrackedLink href={ROUTES.blog} eventName={GA4_EVENTS.BLOG_CTA_CLICK} eventParams={{ location: 'home_blog' }} className="font-bold text-[#3C3794] underline underline-offset-4">todas las guías</TrackedLink>.
+                        </p>
+                    </div>
+                </Container>
             </section>
         </>
     );
