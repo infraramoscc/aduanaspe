@@ -54,3 +54,7 @@ next-env.d.ts
 
 # generated SEO tracking artifacts
 docs/seo_tracking/
+
+# skills y contexto de asistentes de IA (solo locales)
+/.agent/
+/.agents/
