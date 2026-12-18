@@ -65,23 +65,24 @@ export function HeroHome() {
                             messageKey={cargo?.id ?? 'asesoria_gratis'}
                             customMessageBody={cargo?.message ?? generalMessage}
                             route="home-hero"
-                            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-300 px-5 py-3 text-sm font-bold text-[#10271e] transition-colors hover:bg-emerald-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
+                            className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-emerald-300 px-7 py-3 text-base font-bold text-[#10271e] transition-colors hover:bg-emerald-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
                         >
-                            Consultar por WhatsApp
+                            Escribir por WhatsApp
                         </WhatsAppLink>
                         <TrackedLink
                             href={cargo ? `${ROUTES.evaluar}?consulta=${cargo.id}` : ROUTES.evaluar}
                             eventName={GA4_EVENTS.CLICK_CTA_TO_PRECOTIZACION}
                             eventParams={{ location: 'home-hero' }}
-                            className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                            className="inline-flex min-h-12 items-center justify-center px-2 py-3 text-sm font-bold text-white underline underline-offset-4 transition-colors hover:text-emerald-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         >
-                            Evaluar mi operación
+                            o evalúa tu operación con un formulario
                         </TrackedLink>
                     </div>
+                    <p className="mt-2 text-sm text-slate-300">Te responde un ejecutivo en menos de 1 hora en horario de atención. Sin costo.</p>
 
                     <details className="mt-3 text-sm">
                         <summary className="min-h-11 cursor-pointer py-3 font-semibold text-indigo-100 underline-offset-4 hover:underline">
-                            Personalizar mi mensaje de WhatsApp{cargo ? ` · ${cargo.label}` : ' (opcional)'}
+                            Preparar mi mensaje según el tipo de carga{cargo ? ` · ${cargo.label}` : ' (opcional)'}
                         </summary>
                         <fieldset className="mt-3 min-w-0">
                             <legend className="sr-only">

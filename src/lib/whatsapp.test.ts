@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 
-import { getWhatsAppUrl } from './whatsapp.ts';
+import { getWhatsAppUrl, WHATSAPP_CASE_TEMPLATE } from './whatsapp.ts';
 
 function getPrefilledMessage(messageKey: string): string {
     const url = new URL(getWhatsAppUrl(messageKey));
-    return url.searchParams.get('text') || '';
+    const text = url.searchParams.get('text') || '';
+    assert.ok(text.endsWith(WHATSAPP_CASE_TEMPLATE), `missing case template for ${messageKey}`);
+    return text.slice(0, -WHATSAPP_CASE_TEMPLATE.length);
 }
 
 assert.equal(getPrefilledMessage('general'), 'Hola, Jean Ramos. Tengo la siguiente consulta:');

@@ -23,6 +23,10 @@ const WHATSAPP_MESSAGE_BODIES: Record<string, string> = {
     ads_primera_importacion: 'Quiero consultar sobre mi primera importación:',
 };
 
+// Guía breve que se añade a los mensajes prellenados estándar para que el cliente
+// sepa qué contar y el ejecutivo reciba datos útiles desde el primer mensaje.
+export const WHATSAPP_CASE_TEMPLATE = '\n\nMercancía:\nOrigen y destino:\nEtapa (planificando, proveedor listo o carga en camino):';
+
 // Generar URL de WhatsApp
 // Cuando USE_WA_SUBDOMAIN sea true, usará wa.aduanaspe.com/[key]
 // Mientras tanto, usa wa.me con mensaje prellenado
@@ -33,7 +37,7 @@ export function getWhatsAppUrl(messageKey: string = 'general', customNumber?: st
     }
 
     // Usar wa.me con mensaje prellenado
-    const body = customMessageBody || WHATSAPP_MESSAGE_BODIES[messageKey] || WHATSAPP_MESSAGE_BODIES.general;
+    const body = customMessageBody || `${WHATSAPP_MESSAGE_BODIES[messageKey] || WHATSAPP_MESSAGE_BODIES.general}${WHATSAPP_CASE_TEMPLATE}`;
     const encodedMessage = encodeURIComponent(`Hola, Jean Ramos. ${body}`);
     const targetNumber = customNumber || WHATSAPP_NUMBER;
     return `https://wa.me/${targetNumber}?text=${encodedMessage}`;

@@ -5,9 +5,6 @@ import { Hero, TrustBar } from '@/components/sections';
 import { ContactoForm } from '@/components/forms';
 import { TrackedLink, WhatsAppLink, GA4_EVENTS } from '@/components/tracking';
 import { FaqJsonLd } from '@/components/seo/FaqJsonLd';
-import { trustProof } from '@/content/trustProof';
-
-const showPending = process.env.NODE_ENV !== 'production';
 
 export const metadata: Metadata = {
     title: 'Contacto y Cotizaciones | AduanasPE',
@@ -24,8 +21,6 @@ export const metadata: Metadata = {
 // Información de contacto
 const contactInfo = {
     whatsapp: '+51 944 785 974',
-    location: 'Callao, Perú',
-    workMode: 'Atención 100% remota – Clientes de todo el Perú',
 };
 
 // Horarios (hora de Perú). Cada fila es un tramo distinto para que no se superpongan.
@@ -78,21 +73,21 @@ export default function ContactoPage() {
                             { title: 'WhatsApp prioritario', description: 'En menos de 1 hora en horario de atención' },
                             { title: 'Atención remota', description: 'Clientes de todo el Perú' },
                             { title: 'Asesoría sin costo', description: 'Sin compromiso' },
-                            { title: 'Callao, Perú', description: 'Base operativa' },
+                            { title: 'Cotizaciones hasta las 10 pm', description: 'De lunes a viernes' },
                         ]}
                     />
                 }
             >
-                <WhatsAppLink route="contacto" messageKey="asesoria_gratis" variant="button">
-                    Resolver mis dudas por WhatsApp
+                <WhatsAppLink route="contacto" messageKey="asesoria_gratis" variant="button" className="min-h-14 px-8 text-lg">
+                    Escribir por WhatsApp
                 </WhatsAppLink>
                 <TrackedLink
                     href="#contacto-form"
                     eventName={GA4_EVENTS.CLICK_CTA_TO_CONTACTO}
                     eventParams={{ location: 'contact_hero' }}
-                    className="inline-flex items-center justify-center rounded-full border-2 border-slate-200 bg-white px-8 py-4 text-lg font-semibold text-slate-900 transition-all hover:border-[#3C3794] hover:bg-[#ECEBFF] hover:text-[#3C3794]"
+                    className="inline-flex min-h-11 items-center justify-center px-4 font-semibold text-[#3C3794] underline underline-offset-4 hover:text-[#2F2B77]"
                 >
-                    Escribir por formulario
+                    Prefiero el formulario
                 </TrackedLink>
             </Hero>
 
@@ -154,13 +149,8 @@ export default function ContactoPage() {
                                 <div className="flex items-start gap-4">
                                     <SiteIcon name="pin" size={28} />
                                     <div>
-                                        <h3 className="text-lg font-semibold text-slate-900">Ubicación</h3>
-                                        <p className="mt-1 font-medium text-slate-900">{trustProof.officeAddress ?? contactInfo.location}</p>
-                                        <p className="mt-1 text-slate-600">{contactInfo.workMode}</p>
-                                        {trustProof.customsAgentNumber && <p className="mt-3 text-sm text-slate-600">Agente de aduanas autorizado por SUNAT · Registro N.° {trustProof.customsAgentNumber}</p>}
-                                        {showPending && (!trustProof.officeAddress || !trustProof.customsAgentNumber) && (
-                                            <p className="mt-3 rounded-lg border border-dashed border-amber-300 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800">Pendiente: dirección completa y número de agente de aduanas (src/content/trustProof.ts).</p>
-                                        )}
+                                        <h3 className="text-lg font-semibold text-slate-900">Atención 100% virtual</h3>
+                                        <p className="mt-1 text-slate-600">Coordinamos todo por WhatsApp y correo con clientes de todo el Perú. No necesitas visitar una oficina.</p>
                                     </div>
                                 </div>
                             </div>

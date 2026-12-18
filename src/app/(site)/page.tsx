@@ -22,7 +22,7 @@ const trustPoints: Array<{ icon: HomeIconKind; title: string; description: strin
     { icon: 'advice', title: 'Orientación antes de cotizar', description: 'Primero confirmamos qué necesita tu operación' },
     { icon: 'person', title: 'Ejecutivo asignado', description: 'Un contacto centraliza la coordinación' },
     { icon: 'clock', title: 'WhatsApp en menos de 1 hora', description: 'Durante el horario de atención' },
-    { icon: 'location', title: 'Base operativa en Callao', description: 'Atención y seguimiento a nivel nacional' },
+    { icon: 'location', title: 'Atención 100% virtual', description: 'Clientes de todo el Perú, sin trasladarte' },
 ];
 
 const buyerSituations = [
@@ -167,7 +167,7 @@ function IllusSunatAlerta() {
     );
 }
 
-import { HeroHome, TrustProof } from '@/components/sections';
+import { HeroHome, WhatsAppStart } from '@/components/sections';
 
 export default function HomePage() {
     const homeImages = mainPageImages.home;
@@ -277,7 +277,7 @@ export default function HomePage() {
                 <Container size="xl" className="relative"><div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-20"><div className="relative"><div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-[#1E1B4B] shadow-[0_24px_55px_-32px_rgba(0,0,0,0.75)]"><Image src={homeImages.middle.src} alt={homeImages.middle.alt} fill sizes="(min-width: 1280px) 650px, (min-width: 1024px) 52vw, calc(100vw - 2rem)" className="object-cover opacity-90 transition-opacity duration-700 hover:opacity-100" style={{ objectPosition: homeImages.middle.objectPosition ?? 'center' }} /><div className="absolute inset-0 rounded-[1.5rem] ring-1 ring-inset ring-white/10" /><div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,transparent_55%,rgba(23,32,51,0.34))]" /></div><div className="relative -mt-14 ml-5 max-w-sm rounded-2xl bg-white p-6 text-[var(--home-ink)] shadow-2xl sm:ml-10"><p className="text-lg font-extrabold leading-snug">No cotizamos a ciegas.</p><p className="mt-2 text-sm leading-6 text-[var(--home-muted)]">Primero ordenamos los datos, responsables y riesgos que pueden cambiar la operación.</p></div></div><div className="max-w-xl"><p className="text-sm font-extrabold uppercase tracking-[0.14em] text-emerald-300">Qué recibes</p><h2 className="mt-3 text-balance text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] md:text-6xl">Coordinación con responsables y siguiente paso</h2><p className="mt-6 max-w-[58ch] text-lg leading-8 text-slate-300">Un ejecutivo centraliza la conversación y te explica qué se revisará, qué información falta y qué parte corresponde a cada operador.</p><ol className="home-team-steps mt-9 border-t border-white/20">{[['Revisamos tu caso', 'Mercancía, ruta, etapa, documentos y riesgos que cambian la decisión.'], ['Definimos el alcance', 'Aclaramos servicio, responsables, terceros, inclusiones y datos pendientes.'], ['Coordinamos y reportamos', 'Te informamos estado, contexto, incidencias y siguiente paso.']].map(([title, description], index) => <li key={title} className="grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-b border-white/20 py-5 sm:grid-cols-[3rem_190px_minmax(0,1fr)] sm:gap-6"><span aria-hidden="true" className="flex h-[2.25rem] w-[2.25rem] items-center justify-center rounded-full bg-white/10 text-xs font-bold tracking-[0.08em] text-emerald-300 ring-1 ring-inset ring-white/20">{String(index + 1).padStart(2, '0')}</span><strong className="text-white">{title}</strong><span className="col-start-2 text-slate-300 sm:col-start-auto">{description}</span></li>)}</ol></div></div></Container>
             </section>
 
-            <TrustProof />
+            <WhatsAppStart />
 
             <section aria-labelledby="faq-titulo" className="bg-white py-16 md:py-20">
                 <Container size="lg"><div className="mx-auto max-w-4xl"><div className="text-center"><p className="text-sm font-extrabold uppercase tracking-[0.14em] text-[var(--home-brand)]">Antes de enviar tus datos</p><h2 id="faq-titulo" className="mt-3 text-balance text-4xl font-extrabold tracking-[-0.03em] text-[var(--home-ink)] md:text-5xl">Preguntas frecuentes sobre la evaluación</h2></div><div className="mt-10 divide-y divide-[var(--home-border)] border-y border-[var(--home-border)]">{faqs.map((faq) => <details key={faq.question} className="group py-5"><summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-5 text-lg font-extrabold text-[var(--home-ink)]">{faq.question}<span aria-hidden="true" className="text-2xl font-medium text-[var(--home-brand)] transition-transform group-open:rotate-45">+</span></summary><p className="max-w-3xl pb-2 pr-12 pt-3 leading-7 text-[var(--home-muted)]">{faq.answer}</p></details>)}</div></div></Container>
@@ -289,10 +289,10 @@ export default function HomePage() {
                     <div className="mx-auto max-w-4xl text-center">
                         <p className="text-sm font-extrabold uppercase tracking-[0.14em] text-[var(--home-brand)]">Evaluación inicial sin costo</p>
                         <h2 id="cta-final-titulo" className="mt-3 text-balance text-4xl font-extrabold leading-[1.03] tracking-[-0.03em] text-[var(--home-ink)] md:text-6xl">¿Listo para revisar tu caso?</h2>
-                        <p className="mx-auto mt-6 max-w-[62ch] text-lg leading-8 text-[var(--home-muted)]">Confirmamos si es viable, qué servicio corresponde y qué información falta para cotizar. Si es urgente, escríbenos por WhatsApp.</p>
-                        <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-                            <TrackedLink href={ROUTES.evaluar} eventName={GA4_EVENTS.CLICK_CTA_TO_PRECOTIZACION} eventParams={{ location: 'home_final_cta' }} className="inline-flex min-h-14 items-center justify-center rounded-full bg-[#3C3794] px-8 font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#2F2B77] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3C3794]">Evaluar mi operación</TrackedLink>
-                            <WhatsAppLink route="home-cta" messageKey="asesoria_gratis" variant="button" className="min-h-14 justify-center px-8">Escribir por WhatsApp</WhatsAppLink>
+                        <p className="mx-auto mt-6 max-w-[62ch] text-lg leading-8 text-[var(--home-muted)]">Cuéntanos tu caso por WhatsApp. Confirmamos si es viable, qué servicio corresponde y qué información falta para cotizar.</p>
+                        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                            <WhatsAppLink route="home-cta" messageKey="asesoria_gratis" variant="button" className="min-h-14 justify-center px-8 text-lg">Escribir por WhatsApp</WhatsAppLink>
+                            <TrackedLink href={ROUTES.evaluar} eventName={GA4_EVENTS.CLICK_CTA_TO_PRECOTIZACION} eventParams={{ location: 'home_final_cta' }} className="inline-flex min-h-12 items-center justify-center px-4 font-bold text-[#3C3794] underline underline-offset-4 hover:text-[#2F2B77] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3C3794]">o usa el formulario de evaluación</TrackedLink>
                         </div>
                         <ul className="home-final-proof mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-bold text-[var(--home-muted)]" aria-label="Condiciones de la orientación"><li>WhatsApp en menos de 1 hora en horario de atención</li><li>Alcance confirmado antes de cotizar</li></ul>
                         <p className="mt-10 border-t border-[var(--home-border-soft)] pt-6 text-sm leading-6 text-[var(--home-muted)]">

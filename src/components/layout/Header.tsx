@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { HEADER_NAV_GROUPS, ROUTES } from '@/lib/routes';
 import { Container } from './Container';
 import { cn } from '@/lib/utils';
-import { TrackedLink, GA4_EVENTS } from '@/components/tracking';
+import { TrackedLink, WhatsAppLink, GA4_EVENTS } from '@/components/tracking';
 
 function Header() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -70,19 +70,14 @@ function Header() {
                         >
                             Quiénes somos
                         </TrackedLink>
-                        <TrackedLink
-                            href={ROUTES.evaluar}
-                            eventName={GA4_EVENTS.CLICK_CTA_TO_PRECOTIZACION}
-                            eventParams={{ location: 'header' }}
-                            className={cn(
-                                'inline-flex min-h-11 items-center rounded-full px-5 py-2 font-semibold transition-colors duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2',
-                                scrolled
-                                    ? 'bg-[#3C3794] text-white shadow-sm hover:bg-[#2F2B77] focus-visible:outline-[#3C3794]'
-                                    : 'border border-white/50 text-white hover:bg-white/10 focus-visible:outline-white'
-                            )}
+                        <WhatsAppLink
+                            route="header"
+                            messageKey="asesoria_gratis"
+                            variant="button"
+                            className="ml-2 min-h-11 px-5 py-2 text-sm shadow-none"
                         >
-                            Evaluar operación
-                        </TrackedLink>
+                            Escríbenos
+                        </WhatsAppLink>
                     </nav>
 
                     <button
@@ -155,14 +150,23 @@ function Header() {
                         >
                             Quiénes somos
                         </TrackedLink>
+                        <WhatsAppLink
+                            route="mobile_header"
+                            messageKey="asesoria_gratis"
+                            variant="button"
+                            className="mx-4 mt-2 justify-center"
+                            onClick={() => setMobileMenuOpen(false)}
+                        >
+                            Escribir por WhatsApp
+                        </WhatsAppLink>
                         <TrackedLink
                             href={ROUTES.evaluar}
                             eventName={GA4_EVENTS.CLICK_CTA_TO_PRECOTIZACION}
                             eventParams={{ location: 'mobile_header' }}
-                            className="mx-4 mt-2 flex min-h-11 items-center justify-center rounded-full bg-[#3C3794] px-5 py-2 text-center font-semibold text-white shadow-sm transition-colors hover:bg-[#2F2B77]"
+                            className="mx-4 mt-1 flex min-h-11 items-center justify-center text-sm font-semibold text-[#3C3794] underline underline-offset-4"
                             onClick={() => setMobileMenuOpen(false)}
                         >
-                            Evaluar operación
+                            O evalúa tu operación con un formulario
                         </TrackedLink>
                     </nav>
                 </div>
